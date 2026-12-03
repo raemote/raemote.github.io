@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raemote — your self-hosted apps on phone and laptop, no VPN</title>
-<meta name="description" content="Raemote finds the web apps running on your computer and makes them reachable from your phone — or, with raemote connect, from a browser on any computer — over an end-to-end encrypted connection. One install, one QR scan. No account, no VPN, no port forwarding.">
+<title>Raemote — self-hosted apps and SSH from iPhone, iPad, or laptop, no VPN</title>
+<meta name="description" content="Raemote finds the web apps running on your computer and makes them reachable from your iPhone or iPad — or, with raemote connect, from a browser on any computer — over an end-to-end encrypted connection. Optional SSH forwarding puts a real terminal on the same tunnel. One install, one QR scan. No account, no VPN, no port forwarding.">
 <link rel="canonical" href="https://raemote.github.io/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raemote">
-<meta property="og:title" content="Raemote — your self-hosted apps on phone and laptop, no VPN">
-<meta property="og:description" content="Install Raemote on your computer, then scan a QR code with your phone — or pair raemote connect and use the same apps in a browser. End-to-end encrypted, no account, no port forwarding.">
+<meta property="og:title" content="Raemote — self-hosted apps and SSH from iPhone, iPad, or laptop, no VPN">
+<meta property="og:description" content="Install Raemote on your computer, then scan a QR code with your iPhone or iPad — or pair raemote connect and use the same apps in a browser. Optional SSH forwarding gives you a real terminal over the same encrypted tunnel. No account, no port forwarding.">
 <meta property="og:url" content="https://raemote.github.io/">
 <meta property="og:image" content="https://raemote.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +28,7 @@
     <nav class="links" aria-label="Main">
       <a class="wide" href="#features">Features</a>
       <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#ssh">SSH</a>
       <a class="wide" href="#trust">Trust</a>
       <a href="get-started.html">Get started</a>
       <span class="lang">
@@ -43,12 +44,14 @@
   <section class="hero">
     <div class="wrap">
       <img class="mark" src="assets/logo.svg" alt="" width="84" height="84">
-      <h1>The apps you already run — from your phone, laptop, anywhere.</h1>
-      <p class="lede">Install Raemote on your computer. Scan a QR code with your phone —
-        or pair <code>raemote connect</code> and open the same apps in a browser.
+      <h1>The apps you already run — from your iPhone, iPad, laptop, anywhere.</h1>
+      <p class="lede">Install Raemote on your computer. Scan a QR code with your
+        iPhone or iPad — or pair <code>raemote connect</code> and open the same apps
+        in a browser.
         Either way, the apps you already run — your media, your dashboards, your
         notes, your projects — are right there, end-to-end encrypted, with nothing
-        exposed to the internet.</p>
+        exposed to the internet. When you need a shell, the same tunnel can carry
+        SSH too.</p>
       <p class="muted">If you've ever set up a tunnel, a VPN or a reverse proxy just to
         reach your own stuff from outside — this is the short way to do it.</p>
       <div class="actions">
@@ -63,6 +66,7 @@
         <li class="pill">No account</li>
         <li class="pill">Nothing exposed to the internet</li>
         <li class="pill">End-to-end encrypted</li>
+        <li class="pill">Optional SSH shell</li>
         <li class="pill">Works through a relay when needed</li>
         <li class="pill">Open source, AGPL-3.0</li>
       </ul>
@@ -146,8 +150,15 @@
           <span class="tag">Browser</span>
           <h3>Or from a browser</h3>
           <p><code>raemote connect</code> pairs a computer as a regular device and serves
-            the same apps in your browser — the same tunnel the phone app uses.</p>
+            the same apps in your browser — the same tunnel the iOS app uses.</p>
           <p class="muted">One command · logins kept · revoke it like any device</p>
+        </li>
+        <li class="card">
+          <span class="tag">Terminal</span>
+          <h3>A shell from your pocket</h3>
+          <p>Restart a service, edit a config, tail a log, or move a file — without
+            opening a router port or finding a VPN.</p>
+          <p class="muted">SSH Shell · raemote ssh · scp via ProxyCommand</p>
         </li>
       </ul>
     </div>
@@ -201,17 +212,20 @@
             New apps show up on their own.</p>
         </li>
         <li class="card">
-          <span class="tag">The phone app</span>
+          <span class="tag">The iOS app</span>
           <h3>Real apps in real Safari</h3>
           <p>Apps open in the system browser view, each on its own stable origin, so
-            logins, cookies and local storage survive closing the app and coming
-            back days later.</p>
+            logins, cookies and local storage survive closing the Safari view and
+            coming back days later.</p>
         </li>
         <li class="card">
-          <span class="tag">The phone app</span>
-          <h3>Several apps at once</h3>
-          <p>Open apps stay running as background tabs. Switching between them is
-            instant and keeps the page exactly where you left it.</p>
+          <span class="tag">The iOS app</span>
+          <h3>Done means done</h3>
+          <p>Each app opens in its own foreground Safari view. <strong>Done</strong>
+            closes it and tears down its tunnel — there are no hidden background
+            tabs left running behind the screen.</p>
+          <p class="muted">The Recent tab is history, not a live tab. Reopen an app
+            from there whenever you need it.</p>
         </li>
         <li class="card">
           <span class="tag">The browser client</span>
@@ -222,33 +236,44 @@
             browser tabs.</p>
         </li>
         <li class="card">
-          <span class="tag">Connection</span>
-          <h3>Encrypted, direct when possible</h3>
-          <p>Your device talks straight to your computer when the network allows it.
-            When it doesn't, a public relay forwards the traffic without being able
-            to read a byte of it.</p>
+          <span class="tag">SSH</span>
+          <h3>A real shell when you need one</h3>
+          <p>Opt in to SSH forwarding and open a normal terminal over the same
+            encrypted tunnel — from the command line with <code>raemote ssh</code>,
+            or from the iOS app's <strong>SSH Shell</strong>. Your sshd keeps
+            charge of keys, passwords and policy.</p>
         </li>
         <li class="card">
           <span class="tag">Connection</span>
-          <h3>Works on awkward networks</h3>
-          <p>An outbound HTTP proxy is a supported option for networks that block
-            the usual paths — so Raemote still works on hotel, campus or corporate
-            Wi-Fi.</p>
+          <h3>Encrypted, direct when possible</h3>
+          <p>Your device talks straight to your computer when the network allows it.
+            On the same Wi-Fi, Bonjour/mDNS gives the iOS app a direct path from
+            the first dial. When a direct path isn't available, a public relay
+            forwards the traffic without being able to read a byte of it.</p>
+        </li>
+        <li class="card">
+          <span class="tag">Connection</span>
+          <h3>Proxy for restricted networks</h3>
+          <p>The daemon and CLI can route iroh's relay and discovery traffic through
+            an outbound HTTP proxy. It is not a VPN, and the QUIC data path is not
+            proxied. The iOS app has no proxy setting yet.</p>
         </li>
         <li class="card">
           <span class="tag">Control</span>
           <h3>You decide who is in</h3>
-          <p>List paired devices, give them readable names, revoke any of them
-            instantly, and invite a new device with a one-time code — from the app
-            or the command line. Every paired device can reach all your apps, or
-            only the ones you allow.</p>
+          <p>List devices, give them readable names, restrict them, and revoke them
+            instantly from the CLI. In the app, you can name this device and invite
+            another one with a one-time code, choosing only what the inviter itself
+            can share. Every paired device gets all apps, or only the ports you
+            allow.</p>
         </li>
         <li class="card">
           <span class="tag">Operate</span>
           <h3>Made to be checked</h3>
           <p><code>raemote doctor</code> health-checks the daemon, permissions,
             config, discovery and relay. <code>raemote logs</code> shows what
-            happened. The service is managed by launchd or systemd.</p>
+            happened, and the iOS app has a live connection log. The service is
+            managed by launchd or systemd.</p>
         </li>
         <li class="card">
           <span class="tag">Trust</span>
@@ -267,10 +292,10 @@
       <h2>Two pieces, one private connection</h2>
       <p class="lede">A small server, <code>raemoted</code>, runs on the computer that
         holds your apps. A client shows what it found and opens them — the Raemote
-        app on your phone, or <code>raemote connect</code> in a browser. There is no
-        account and no cloud service in the middle.</p>
+        app on your iPhone or iPad, or <code>raemote connect</code> in a browser.
+        There is no account and no cloud service in the middle.</p>
       <figure>
-        <img src="assets/diagram-how.svg" alt="Diagram: your phone holds an end-to-end encrypted connection to raemoted on your computer — directly, or through a public relay that cannot read the traffic — and raemoted reverse-proxies each app to the local web apps on that machine." width="960" height="400" loading="lazy">
+        <img src="assets/diagram-how.svg" alt="Diagram: the Raemote app holds an end-to-end encrypted connection to raemoted on your computer — directly, or through a public relay that cannot read the traffic — and raemoted reverse-proxies each app to the local web apps on that machine." width="960" height="400" loading="lazy">
         <figcaption>Direct where the network allows it; relayed where it doesn't.</figcaption>
       </figure>
       <details>
@@ -279,11 +304,13 @@
           over QUIC: peers find each other and try to connect directly, and a public
           relay is used only when a direct path is not available. The traffic is
           end-to-end encrypted either way.</p>
-        <p>Two application protocols run over it. <code>raemote/bind/0</code> exists
+        <p>Three application protocols run over it. <code>raemote/bind/0</code> exists
           only to pair a device with a short-lived token; <code>raemote/0</code> serves
           the small HTTP API (<code>/_hub/catalog</code>, <code>/_hub/info</code>,
           <code>/_hub/devices</code>, <code>/_hub/discover</code>) and reverse-proxies
-          <code>/app/&lt;name&gt;/…</code> to the app's real address.</p>
+          <code>/app/&lt;name&gt;/…</code> to the app's real address; and
+          <code>raemote/ssh/0</code> carries one raw SSH byte stream to the machine's
+          own <code>sshd</code> when you enable it.</p>
         <p>On the client's side, a loopback proxy gives each app its own origin, so
           nothing else on the device can reach it — on iOS it is gated by a
           per-launch secret, in the browser client by a host check. Requests are
@@ -297,17 +324,17 @@
     <div class="wrap">
       <p class="eyebrow">Trust</p>
       <h2>Only devices you paired get in</h2>
-      <p class="lede">Pairing happens once. After that, every device — your phone, a
-        laptop running <code>raemote connect</code>, a friend's phone — is recognised
+      <p class="lede">Pairing happens once. After that, every device — your iPhone or iPad, a
+        laptop running <code>raemote connect</code>, a friend's iPad — is recognised
         by its cryptographic identity: there is nothing to log in to and no token to
         keep safe.</p>
       <figure>
-        <img src="assets/diagram-trust.svg" alt="Diagram: the pairing QR carries the server's identity and a short-lived token; the phone presents the token once, the server stores the phone's identity on disk, and from then on the phone is recognised by identity alone and can be revoked at any time." width="960" height="250" loading="lazy">
-        <figcaption>The QR is a one-time bootstrap, not a permanent key.</figcaption>
+        <img src="assets/diagram-trust.svg" alt="Diagram: the pairing QR carries the server's identity and a short-lived token; the device presents the token once, the server stores the device's identity on disk, and from then on the device is recognised by identity alone and can be revoked at any time." width="960" height="250" loading="lazy">
+        <figcaption>The QR is a short-lived bootstrap, not a permanent key.</figcaption>
       </figure>
       <ul class="notlist yeslist">
-        <li>Paired identities are stored on the server; a lost phone is revoked in one command.</li>
-        <li>Each paired device can be limited to only the apps you allow; an invitation can only
+        <li>Paired identities are stored on the server; a lost device is revoked in one command.</li>
+        <li>Each paired device can be limited to only the ports you allow; an invitation can only
           narrow the sender's own access, never widen it.</li>
         <li>Failed pairing attempts lock the token out; tokens expire on their own.</li>
         <li>Nothing is published to the public internet — apps are reachable only from paired devices.</li>
@@ -323,8 +350,8 @@
       <p class="eyebrow">The other client</p>
       <h2>Raemote from another computer: <code>raemote connect</code></h2>
       <p><code>raemote connect</code> is a full client in its own right: it pairs a
-        computer with the very same link and QR code the app uses, over the very
-        same encrypted tunnel, and serves your apps in a desktop browser:</p>
+        computer with the very same pairing link the app uses, over the very same
+        encrypted tunnel, and serves your apps in a desktop browser:</p>
       <div class="copy">
         <button class="copybtn" type="button" data-copy hidden>Copy</button>
 <pre><code>raemote connect              # reopen the last server
@@ -335,6 +362,80 @@ raemote connect '&lt;link from raemote pair&gt;'</code></pre>
         do on the server. The paired computer appears in
         <code>raemote devices list</code> like any other device — name it, restrict it
         with <code>--ports</code>, revoke it.</p>
+    </div>
+  </section>
+
+  <section id="ssh">
+    <div class="wrap">
+      <p class="eyebrow">SSH</p>
+      <h2>A real terminal, over the same private connection</h2>
+      <p class="lede">Sometimes an app is not enough. Turn on SSH forwarding and the
+        Raemote tunnel carries a normal SSH session to the machine's own
+        <code>sshd</code> — no router port to open, no separate tunnel, and no third
+        party reading the bytes.</p>
+      <ul class="grid">
+        <li class="card">
+          <span class="tag">Server</span>
+          <h3>Turn it on once</h3>
+          <p>SSH forwarding is off by default. On the computer running Raemote:</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote config set sshd.enabled true
+raemote config set sshd.port 22   # optional
+raemote reload</code></pre>
+          </div>
+          <p class="muted">The machine needs an SSH server reachable on loopback.
+            Change the port if yours is not 22. On macOS, enable Remote Login in
+            Sharing.</p>
+        </li>
+        <li class="card">
+          <span class="tag">Command line</span>
+          <h3>Use the <code>ssh</code> you know</h3>
+          <p>First pair the computer with
+            <code>raemote connect '&lt;link from raemote pair&gt;'</code>, then
+            open the shell:</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote ssh 'alice@&lt;server-node-id&gt;'</code></pre>
+          </div>
+          <p class="muted">Raemote hands a temporary loopback port to your system
+            <code>ssh</code>, so keys, ssh-agent and password prompts behave as
+            usual. A nickname or unique node-id prefix works here too.</p>
+        </li>
+        <li class="card">
+          <span class="tag">iOS</span>
+          <h3>SSH Shell, built in</h3>
+          <p>A paired server with SSH enabled gets an <strong>SSH Shell</strong>
+            button. Generate a Secure Enclave-backed key in <strong>SSH Public
+            Key</strong> and add the exported line to
+            <code>~/.ssh/authorized_keys</code>, or sign in with a password.</p>
+          <p class="muted">A session keeps running while you switch tabs inside the
+            app. Leaving the app (or killing it) ends it.</p>
+        </li>
+        <li class="card">
+          <span class="tag">Files</span>
+          <h3>scp, sftp, rsync</h3>
+          <p>Use the tunnel as an OpenSSH <code>ProxyCommand</code>:</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>scp -o ProxyCommand="raemote ssh --proxy &lt;id&gt;" \
+    -o NoHostAuthenticationForLocalhost=yes \
+    ./file.txt alice@127.0.0.1:/home/alice/</code></pre>
+          </div>
+          <p class="muted"><code>sftp</code> and
+            <code>rsync -e "ssh -o ProxyCommand=…"</code> work the same way.</p>
+        </li>
+      </ul>
+      <div class="note warn">
+        <strong>SSH is all-or-nothing.</strong> When it is on, every paired device
+        can reach your sshd, whatever app access you gave it — per-app port
+        allowlists do not restrict SSH. Enable it only for devices you would trust
+        with a terminal.
+      </div>
+      <p class="muted">Authentication stays with your own <code>sshd</code>; Raemote
+        only carries the encrypted byte stream. The
+        <a href="https://github.com/raemote/raemote_cli#ssh" rel="noopener">SSH guide</a>
+        covers file transfer and the iOS key caveats.</p>
     </div>
   </section>
 
@@ -373,11 +474,16 @@ raemote connect '&lt;link from raemote pair&gt;'</code></pre>
     <div class="wrap wrap-narrow">
       <p class="eyebrow">Straight answers</p>
       <h2>Where Raemote stands today</h2>
-      <p><strong>Not yet — and on the way:</strong></p>
+      <p><strong>Not there yet:</strong></p>
       <ul class="notlist notlist-todo">
         <li>Apps that only speak HTTPS (anything you've put behind a certificate) aren't
           reachable yet. Plenty of self-hosted software serves plain HTTP out of the
           box, and that works today.</li>
+        <li>The iOS app has no outbound proxy setting yet. The CLI option covers
+          iroh's relay/discovery HTTP(S) traffic, not the QUIC data path.</li>
+        <li>The app can name itself and invite a new device, but listing, renaming
+          or revoking other paired devices, and changing their access, is still
+          CLI-only.</li>
         <li>No push notifications yet — you open the app to check.</li>
         <li>Apps need to run on the machine Raemote is installed on.</li>
       </ul>
@@ -385,8 +491,10 @@ raemote connect '&lt;link from raemote pair&gt;'</code></pre>
       <ul class="notlist">
         <li>It won't put your apps on the public internet.</li>
         <li>It won't replace an app's own login — you still sign in to each app.</li>
-        <li>It won't protect a phone that's already compromised.</li>
-        <li>It isn't a file-transfer service or a remote desktop.</li>
+        <li>It won't protect a device that's already compromised.</li>
+        <li>It isn't a remote desktop or a file-sync service. With SSH enabled,
+          <code>scp</code>/<code>sftp</code> can move a file, but that is still your
+          SSH client doing the work.</li>
       </ul>
       <p style="margin-top:20px"><a class="btn" href="get-started.html">See the setup steps</a></p>
     </div>
@@ -401,7 +509,7 @@ raemote connect '&lt;link from raemote pair&gt;'</code></pre>
         <h3>Raemote</h3>
         <ul>
           <li><a href="get-started.html">Get started</a></li>
-          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iPhone app (TestFlight)</a></li>
+          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iOS app (TestFlight)</a></li>
           <li><a href="https://github.com/raemote/raemote_cli" rel="noopener">Server &amp; CLI (GitHub)</a></li>
           <li><a href="https://gitee.com/pppkin/raemote_cli" rel="noopener">Server &amp; CLI (Gitee)</a></li>
         </ul>
@@ -419,6 +527,7 @@ raemote connect '&lt;link from raemote pair&gt;'</code></pre>
         <h3>Documentation</h3>
         <ul>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/how-it-works.md" rel="noopener">How it works</a></li>
+          <li><a href="https://github.com/raemote/raemote_cli#ssh" rel="noopener">SSH over the tunnel</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/troubleshooting.md" rel="noopener">Troubleshooting</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/threat-model.md" rel="noopener">Threat model</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/agent-install.md" rel="noopener">Install with an AI agent</a></li>

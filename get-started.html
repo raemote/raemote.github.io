@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started — Raemote</title>
-<meta name="description" content="Install Raemote on your computer, install the iPhone app, pair the two with a QR code, and reach your self-hosted apps from your phone. Includes troubleshooting and day-to-day commands.">
+<meta name="description" content="Install Raemote on your computer, install the iOS app on iPhone or iPad, pair the two with a QR code, and reach your self-hosted apps from your device. Optional SSH gives you a terminal over the same tunnel. Includes troubleshooting and day-to-day commands.">
 <link rel="canonical" href="https://raemote.github.io/get-started.html">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -27,6 +27,7 @@
     <nav class="links" aria-label="Main">
       <a class="wide" href="index.html#features">Features</a>
       <a class="wide" href="index.html#how">How it works</a>
+      <a class="wide" href="index.html#ssh">SSH</a>
       <a class="wide" href="index.html#trust">Trust</a>
       <a href="get-started.html" aria-current="page">Get started</a>
       <span class="lang">
@@ -43,18 +44,19 @@
       <p class="eyebrow">Quick start</p>
       <h1>Get Raemote running</h1>
       <p class="lede">Five minutes: install the server on the computer that runs your
-        apps, install the app on your phone (or pair another computer instead — step 6),
-        scan one QR code.</p>
+        apps, install the iOS app on your iPhone or iPad (or pair another computer
+        instead — step 6), scan one QR code.</p>
 
       <div class="toc">
         <h2>On this page</h2>
         <ol>
           <li><a href="#before">Before you start</a></li>
           <li><a href="#install">Install the server</a></li>
-          <li><a href="#app">Install the phone app</a></li>
-          <li><a href="#pair">Pair your phone</a></li>
+          <li><a href="#app">Install the iOS app</a></li>
+          <li><a href="#pair">Pair your iPhone or iPad</a></li>
           <li><a href="#use">Use it</a></li>
           <li><a href="#laptop">Use it from another computer</a></li>
+          <li><a href="#ssh">Terminal over the tunnel (optional)</a></li>
           <li><a href="#operate">Day-to-day commands</a></li>
           <li><a href="#trouble">If something looks wrong</a></li>
           <li><a href="#remove">Remove it</a></li>
@@ -85,7 +87,7 @@
         <ul>
           <li>A Mac (Apple Silicon or Intel) or a Linux machine (x86_64 or arm64 —
             a Raspberry Pi is fine) that runs the web apps you want to reach.</li>
-          <li>An iPhone. The app targets <strong>iOS&nbsp;27 or later</strong>.</li>
+          <li>An iPhone or iPad running <strong>iOS/iPadOS&nbsp;18.6 or later</strong>.</li>
           <li>Nothing exposed to the internet: Raemote keeps everything on your
             machine and hands it only to devices you paired.</li>
         </ul>
@@ -108,7 +110,8 @@
           <code>~/.local/bin</code>, installs a background service (launchd on macOS,
           systemd on Linux), starts it, and prints your pairing link.</p>
         <p>To upgrade later, run <code>raemote update</code>. The CLI checks for a
-          new release at most once a day and tells you when one is available.</p>
+          new release at most once a day and tells you when one is available. The
+          iOS app checks once a day too and shows a server update banner.</p>
         <details>
           <summary>Installer options and AI agents</summary>
           <p>Useful flags: <code>--no-service</code>, <code>--bin-dir &lt;dir&gt;</code>,
@@ -125,28 +128,28 @@
       </div>
 
       <div class="step-block" id="app">
-        <h2><span class="n">3</span> Install the phone app</h2>
+        <h2><span class="n">3</span> Install the iOS app</h2>
         <p><a class="btn badge" href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">
           <img src="assets/testflight_badge.svg" alt="Available on TestFlight" height="62">
         </a></p>
-        <p>Install <strong>Raemote</strong> from TestFlight on your iPhone
-          (iOS&nbsp;27+), then open it. There is no account to create and nothing to
-          sign up for.</p>
+        <p>Install <strong>Raemote</strong> from TestFlight on your iPhone or iPad
+          (iOS/iPadOS&nbsp;18.6+), then open it. There is no account to create and
+          nothing to sign up for.</p>
         <p class="muted">Another computer is an equal option: <code>raemote connect</code>
           pairs it and serves these same apps — <a href="#laptop">step&nbsp;6</a>.
           One link can pair both.</p>
         <div class="note">
-          <strong>First launch shows a Safari “Not Secure Connection” page?</strong>
-          That is Safari's own warning for the plain-HTTP loopback address Raemote
-          uses inside the app — the hop to your computer is still end-to-end
-          encrypted. Turn it off in
+          <strong>The first time you open an app, does Safari show a “Not Secure
+          Connection” page?</strong> That is Safari's own warning for the plain-HTTP
+          loopback address Raemote uses inside the app — the hop to your computer is
+          still end-to-end encrypted. Turn it off in
           <em>Settings → Apps → Safari → Privacy &amp; Security → Not Secure Connection
           Warning</em>.
         </div>
       </div>
 
       <div class="step-block" id="pair">
-        <h2><span class="n">4</span> Pair your phone</h2>
+        <h2><span class="n">4</span> Pair your iPhone or iPad</h2>
         <p>On the computer that runs the server:</p>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
@@ -172,6 +175,8 @@ token_ttl_secs = 3153600000</code></pre>
             anyone holding it can pair. Or skip the server entirely — from an already
             paired device use <strong>… → Invite Device…</strong> in the app for a
             one-time code.</p>
+          <p>You can also mint a long-lived link directly without editing config:
+            <code>raemote pair --ttl 3153600000</code>.</p>
         </details>
         <details>
           <summary>Pair a device that should only reach some apps</summary>
@@ -193,19 +198,31 @@ raemote devices access &lt;id&gt; --all</code></pre>
             <strong>… → Invite Device…</strong> can pass on everything it has or a
             narrower selection — never more than its own grant. Access is per port,
             so two apps behind the same port are allowed or refused together.</p>
+          <p>The app can mint invitations and set this device's own name, but
+            listing, renaming or revoking other devices, and changing their access,
+            is still done with <code>raemote devices</code> in the CLI.</p>
         </details>
+        <div class="note">
+          <strong>Allow Local Network access when iOS asks.</strong> On the same
+          Wi-Fi, the app uses Bonjour/mDNS to find a direct path to your server from
+          the first dial. Declining does not unpair anything; it just skips that fast
+          local route.
+        </div>
       </div>
 
       <div class="step-block" id="use">
         <h2><span class="n">5</span> Use it</h2>
         <ul>
-          <li>Your paired servers appear in the app; open one to see the apps
-            <code>raemoted</code> found.</li>
-          <li>Tap an app to open it in Safari. Each app keeps its own origin, so
-            logins and site data survive.</li>
-          <li>Open a second app and both stay running — the
-            <strong>Recent</strong> row switches between them instantly, with page
-            state intact.</li>
+          <li>Your paired servers appear under <strong>Paired</strong>; open one to
+            see the apps <code>raemoted</code> found.</li>
+          <li>Tap an app to open it in a foreground Safari view. <strong>Done</strong>
+            closes it and tears down its tunnel; no hidden tabs stay running behind
+            the screen.</li>
+          <li>Each app keeps its own stable origin, so logins, cookies and site data
+            survive after you close it and open it again days later.</li>
+          <li><strong>Recent</strong> is a history list, not a live tab. Tap an entry
+            to start a fresh session; SSH destinations you have used also appear
+            there.</li>
           <li>The app refreshes itself when you return to it; tap
             <strong>… → Refresh Apps</strong> to scan again right away.</li>
         </ul>
@@ -219,7 +236,7 @@ raemote apps list</code></pre>
 
       <div class="step-block" id="laptop">
         <h2><span class="n">6</span> Use it from another computer</h2>
-        <p><code>raemote connect</code> is a full client, exactly like the phone app:
+        <p><code>raemote connect</code> is a full client, just like the iOS app:
           pair this computer with the same link and serve your apps in a browser:</p>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
@@ -229,13 +246,61 @@ raemote connect                              # reopen the last server</code></pr
         <p>The app list is served on <code>127.0.0.1:7788</code> (move it with
           <code>--port</code>), and every app gets its own loopback port so its URLs,
           cookies and logins behave exactly as they do on the server. The paired
-          computer appears in <code>raemote devices list</code> like any phone —
+          computer appears in <code>raemote devices list</code> like any other device —
           name it, restrict it, revoke it. <code>--no-open</code> skips launching
           the browser.</p>
       </div>
 
+      <div class="step-block" id="ssh">
+        <h2><span class="n">7</span> Terminal over the tunnel <span class="muted">(optional)</span></h2>
+        <p>Raemote can carry SSH over the same encrypted tunnel. It is off by
+          default, and it does not open a port on your router.</p>
+        <p>On the server, with an SSH server reachable on loopback (on macOS,
+          enable Remote Login in Sharing):</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote config set sshd.enabled true
+raemote config set sshd.port 22   # optional; default 22
+raemote reload</code></pre>
+        </div>
+        <p>First pair this computer with
+          <code>raemote connect '&lt;link from raemote pair&gt;'</code>. Then open
+          the shell:</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote ssh '&lt;server-node-id&gt;'    # username defaults to $USER
+raemote ssh 'alice@&lt;server-node-id&gt;'
+raemote ssh 'alice@mymachine_1'</code></pre>
+        </div>
+        <p>This hands a temporary loopback port to your system <code>ssh</code>, so
+          password prompts, keys and ssh-agent behave as usual.</p>
+        <div class="note">
+          <strong>In the iOS app</strong>, a server with SSH enabled shows an
+          <strong>SSH Shell</strong> button. <strong>SSH Public Key</strong>
+          generates a Secure Enclave-backed key; add the exported line to that
+          account's <code>~/.ssh/authorized_keys</code>, or use password login. A
+          session keeps running while you switch tabs inside the app; leaving the
+          app ends it.
+        </div>
+        <p>File transfer works through the same tunnel as an OpenSSH
+          <code>ProxyCommand</code>:</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>scp -o ProxyCommand="raemote ssh --proxy &lt;id&gt;" \
+    -o NoHostAuthenticationForLocalhost=yes \
+    ./file.txt alice@127.0.0.1:/home/alice/</code></pre>
+        </div>
+        <p><code>sftp</code> and
+          <code>rsync -e "ssh -o ProxyCommand=…"</code> work too.</p>
+        <div class="note warn">
+          <strong>SSH is all-or-nothing.</strong> Every paired device can reach your
+          sshd when it is enabled, and per-app port allowlists do not restrict SSH.
+          Only enable it for devices you trust with a shell.
+        </div>
+      </div>
+
       <div class="step-block" id="operate">
-        <h2><span class="n">7</span> Day-to-day commands</h2>
+        <h2><span class="n">8</span> Day-to-day commands</h2>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -249,7 +314,10 @@ raemote connect                              # reopen the last server</code></pr
               <tr><td><code>raemote devices list</code></td><td>paired devices — names, node ids, and what each can reach</td></tr>
               <tr><td><code>raemote devices rename &lt;id&gt; "Living Room"</code></td><td>give a device a readable name</td></tr>
               <tr><td><code>raemote devices revoke &lt;id&gt;</code></td><td>cut a device off immediately</td></tr>
-              <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>limit a device to specific apps (<code>--all</code> restores everything)</td></tr>
+              <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>limit a device to specific ports (<code>--all</code> restores everything)</td></tr>
+              <tr><td><code>raemote ssh &lt;id&gt;</code></td><td>open an SSH login over the tunnel (user defaults to <code>$USER</code>; add <code>--proxy</code> for scp/sftp)</td></tr>
+              <tr><td><code>raemote servers list</code></td><td>servers remembered by <code>connect</code> and <code>ssh</code>, with their nicknames</td></tr>
+              <tr><td><code>raemote servers rename &lt;id&gt; &lt;nickname&gt;</code></td><td>give a remembered server a short name for <code>connect</code> and <code>ssh</code></td></tr>
               <tr><td><code>raemote config set name "Mac mini"</code></td><td>rename the server as paired devices see it</td></tr>
               <tr><td><code>raemote logs -n 50</code></td><td>recent activity (<code>--follow</code> to stream)</td></tr>
               <tr><td><code>raemote restart</code></td><td>restart the service after a config change</td></tr>
@@ -259,21 +327,26 @@ raemote connect                              # reopen the last server</code></pr
       </div>
 
       <div class="step-block" id="trouble">
-        <h2><span class="n">8</span> If something looks wrong</h2>
+        <h2><span class="n">9</span> If something looks wrong</h2>
         <p>Start here:</p>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
 <pre><code>raemote doctor</code></pre>
         </div>
+        <p>In the iOS app, long-press the connection status line — or open
+          <strong>… → Connection Logs</strong> — for a live view of what the tunnel
+          is doing.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
             <tbody>
               <tr><td>An app isn't listed</td><td><code>raemote discover --verbose</code> to see why it was skipped; then <code>raemote apps add &lt;name&gt; &lt;port&gt;</code></td></tr>
               <tr><td>The app can't be reached</td><td>check it answers <code>http://localhost:&lt;port&gt;</code>; HTTPS-only apps are not supported yet</td></tr>
-              <tr><td>The phone says it is not authorized</td><td>it was revoked, or the server's identity changed — run <code>raemote pair</code> again and re-scan</td></tr>
-              <tr><td>Doctor reports the relay unreachable</td><td>on a restricted network, set an outbound proxy: <code>raemote config set network.proxy http://host:port</code> then <code>raemote restart</code></td></tr>
-              <tr><td>Safari shows a “Not Secure” page</td><td>that is Safari's loopback warning; switch it off in Settings as noted above</td></tr>
+              <tr><td>The app says it is not authorized</td><td>it was revoked, or the server's identity changed — run <code>raemote pair</code> again and re-scan</td></tr>
+              <tr><td>iOS asks for Local Network access</td><td>allow it: that is the Bonjour/mDNS path used to reach a paired server directly on the same Wi-Fi; declining does not unpair, it just skips that fast route</td></tr>
+              <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, then <code>raemote reload</code></td></tr>
+              <tr><td>Doctor reports the relay unreachable</td><td>on the server's network, set an outbound proxy for relay/discovery: <code>raemote config set network.proxy http://host:port</code> then <code>raemote restart</code>. This does not proxy the QUIC data path. The iOS app has no proxy setting yet</td></tr>
+              <tr><td>Safari shows a “Not Secure” page</td><td>that is Safari's loopback warning for an app's local HTTP origin; switch it off in Settings as noted above</td></tr>
               <tr><td>Nothing works after editing config</td><td><code>raemote reload</code> for most settings, <code>raemote restart</code> for network or identity changes</td></tr>
             </tbody>
           </table>
@@ -283,7 +356,7 @@ raemote connect                              # reopen the last server</code></pr
       </div>
 
       <div class="step-block" id="remove">
-        <h2><span class="n">9</span> Remove it</h2>
+        <h2><span class="n">10</span> Remove it</h2>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
 <pre><code>curl -fsSL https://github.com/raemote/raemote_cli/raw/main/install.sh | sh -s -- --uninstall</code></pre>
@@ -309,13 +382,13 @@ raemote connect                              # reopen the last server</code></pr
         <h3>Raemote</h3>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iPhone app (TestFlight)</a></li>
+          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iOS app (TestFlight)</a></li>
           <li><a href="https://github.com/raemote/raemote_cli" rel="noopener">Server &amp; CLI (GitHub)</a></li>
           <li><a href="https://gitee.com/pppkin/raemote_cli" rel="noopener">Server &amp; CLI (Gitee)</a></li>
         </ul>
       </div>
       <div>
-        <h3>Phone app</h3>
+        <h3>iOS app</h3>
         <ul>
           <li><a href="https://github.com/raemote/raemote_connector_ios" rel="noopener">iOS client (GitHub)</a></li>
           <li><a href="https://gitee.com/pppkin/raemote_connector_ios" rel="noopener">iOS client (Gitee)</a></li>
@@ -325,6 +398,7 @@ raemote connect                              # reopen the last server</code></pr
         <h3>Documentation</h3>
         <ul>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/how-it-works.md" rel="noopener">How it works</a></li>
+          <li><a href="https://github.com/raemote/raemote_cli#ssh" rel="noopener">SSH over the tunnel</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/troubleshooting.md" rel="noopener">Troubleshooting</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/threat-model.md" rel="noopener">Threat model</a></li>
         </ul>

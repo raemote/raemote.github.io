@@ -4,9 +4,9 @@ The website for [Raemote](https://github.com/raemote/raemote_cli) — served at
 **<https://raemote.github.io>**.
 
 - What it is: your self-hosted apps (Jellyfin, Home Assistant, dashboards, dev
-  servers) on your phone — or in any browser, with `raemote connect` — over an
-  end-to-end encrypted connection. One install, one QR scan, no account, no VPN,
-  no port forwarding.
+  servers) on your iPhone or iPad — or in any browser, with `raemote connect` —
+  over an end-to-end encrypted connection, with optional SSH over the same
+  tunnel. One install, one QR scan, no account, no VPN, no port forwarding.
 - A guide in English and Chinese: [`get-started.html`](get-started.html),
   [`zh/`](zh/).
 
@@ -46,8 +46,13 @@ product, update the pages in the same commit:
 - pairing, device management, discovery, and every `raemote connect` claim
   (`raemote_cli/README.md` — the `## Connect` section is the source of truth
   for the browser client's ports, flags and behaviour)
+- optional SSH forwarding, the iOS SSH Shell, and the `scp`/`sftp` ProxyCommand
+  examples (`raemote_cli/README.md` — the `## SSH` section)
 - the iOS feature list and the Safari "Not Secure Connection Warning" note
-  (`raemote_ios/Raemote Connector/README.md`)
+  (`raemote_ios/Raemote Connector/README.md`), including iPhone/iPad support,
+  iOS/iPadOS 18.6 support, Local Network permission, the one-app-at-a-time
+  foreground Safari screen, CLI-only management of other paired devices, and the
+  lack of an iOS outbound-proxy setting
 - the HTTPS-only limitation in the "What Raemote does not do" section
 
 Screenshots and a short demo video are still missing; the pages are built to

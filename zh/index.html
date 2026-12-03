@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raemote — 让你电脑上的自托管应用随处可用</title>
-<meta name="description" content="Raemote 自动发现你电脑上正在运行的自托管应用，并通过端到端加密的连接把它们带到手机上——或者用 raemote connect，在任何电脑的浏览器里直接打开。装一次、扫一次码，无需账号、无需 VPN、无需端口转发。">
+<title>Raemote — 自托管应用与 SSH，iPhone、iPad、电脑随处可用</title>
+<meta name="description" content="Raemote 自动发现你电脑上正在运行的自托管应用，并通过端到端加密的连接把它们带到 iPhone 或 iPad 上——或者用 raemote connect，在任何电脑的浏览器里直接打开。还可以按需开启 SSH 转发，在同一条隧道上打开真正的终端。装一次、扫一次码，无需账号、无需 VPN、无需端口转发。">
 <link rel="canonical" href="https://raemote.github.io/zh/">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raemote">
-<meta property="og:title" content="Raemote — 让你电脑上的自托管应用随处可用">
-<meta property="og:description" content="装一次、扫一次码，你私有的应用就出现在手机上——或者用 raemote connect，在浏览器里打开同样的应用。端到端加密，无需账号，无需端口转发。">
+<meta property="og:title" content="Raemote — 自托管应用与 SSH，iPhone、iPad、电脑随处可用">
+<meta property="og:description" content="装一次、扫一次码，你私有的应用就出现在 iPhone 或 iPad 上——或者用 raemote connect，在浏览器里打开同样的应用。还可以按需开启 SSH 转发，在同一条加密隧道上打开终端。无需账号，无需端口转发。">
 <meta property="og:url" content="https://raemote.github.io/zh/">
 <meta property="og:image" content="https://raemote.github.io/assets/og.png">
 <meta name="theme-color" content="#197295" media="(prefers-color-scheme: light)">
@@ -27,6 +27,7 @@
     <nav class="links" aria-label="主导航">
       <a class="wide" href="#features">功能</a>
       <a class="wide" href="#how">工作原理</a>
+      <a class="wide" href="#ssh">SSH</a>
       <a class="wide" href="#trust">信任模型</a>
       <a href="get-started.html">快速开始</a>
       <span class="lang">
@@ -42,11 +43,12 @@
   <section class="hero">
     <div class="wrap">
       <img class="mark" src="../assets/logo.svg" alt="" width="84" height="84">
-      <h1>你本来就在跑的应用，现在手机、电脑随处可用。</h1>
-      <p class="lede">在电脑上装好 Raemote，用手机扫一次二维码——或者把链接贴给
-        <code>raemote connect</code>，直接在浏览器里打开同样的应用。无论哪种方式，
+      <h1>你本来就在跑的应用，现在 iPhone、iPad、电脑随处可用。</h1>
+      <p class="lede">在电脑上装好 Raemote，用 iPhone 或 iPad 扫一次二维码——
+        或者把链接贴给 <code>raemote connect</code>，直接在浏览器里打开同样的应用。无论哪种方式，
         你本来就在跑的那些东西——影音、控制台、笔记、项目——都在眼前：
-        端到端加密，而且不会把任何东西暴露到公网上。</p>
+        端到端加密，而且不会把任何东西暴露到公网上。需要命令行的时候，
+        同一条隧道也能跑 SSH。</p>
       <p class="muted">如果你以前为了在外面访问自己的东西，专门搭过隧道、VPN 或者反向代理——
         这条路可以短很多。</p>
       <div class="actions">
@@ -61,6 +63,7 @@
         <li class="pill">无需账号</li>
         <li class="pill">不暴露到公网</li>
         <li class="pill">端到端加密</li>
+        <li class="pill">可选 SSH 终端</li>
         <li class="pill">必要时走中继</li>
         <li class="pill">开源，AGPL-3.0</li>
       </ul>
@@ -137,8 +140,15 @@
           <span class="tag">浏览器</span>
           <h3>或者直接用浏览器</h3>
           <p><code>raemote connect</code> 把一台电脑当普通设备配对，在浏览器里提供
-            同样的应用列表——走的是手机 App 同一条加密隧道。</p>
+            同样的应用列表——走的是 iOS App 同一条加密隧道。</p>
           <p class="muted">一条命令 · 登录状态保留 · 像其它设备一样可撤销</p>
+        </li>
+        <li class="card">
+          <span class="tag">终端</span>
+          <h3>口袋里也有一个 shell</h3>
+          <p>重启服务、改个配置、看看日志、传个文件——不用开放路由器端口，
+            也不用先连 VPN。</p>
+          <p class="muted">SSH Shell · raemote ssh · scp（ProxyCommand）</p>
         </li>
       </ul>
     </div>
@@ -190,14 +200,17 @@
           <p>Raemote 读取本机正在监听的端口列表——不扫端口、不用配置——并从页面标题里读出应用名字。新启动的应用会自动出现。</p>
         </li>
         <li class="card">
-          <span class="tag">手机端</span>
+          <span class="tag">iOS App</span>
           <h3>在真正的 Safari 里打开</h3>
-          <p>应用在系统浏览器视图里打开，每个应用都有自己稳定的源，因此登录状态、Cookie 和本地存储都能跨多次启动保留下来。</p>
+          <p>应用在系统浏览器视图里打开，每个应用都有自己稳定的源，因此即使关掉
+            Safari 视图，过几天再打开，登录状态、Cookie 和本地存储也还在。</p>
         </li>
         <li class="card">
-          <span class="tag">手机端</span>
-          <h3>同时开多个应用</h3>
-          <p>打开的应用会作为后台标签页继续运行，切换是瞬时的，页面也保持在你离开时的样子。</p>
+          <span class="tag">iOS App</span>
+          <h3>关掉就是关掉</h3>
+          <p>每个应用都在自己的前台 Safari 视图里打开。点 <strong>完成（Done）</strong>
+            关闭后，它和对应的隧道一起结束——屏幕后面不会留下继续运行的后台标签页。</p>
+          <p class="muted"><strong>Recent（最近）</strong>只是历史记录，不是活着的标签页；需要时再点开即可。</p>
         </li>
         <li class="card">
           <span class="tag">浏览器端</span>
@@ -207,24 +220,36 @@
             同时在标签页里打开。</p>
         </li>
         <li class="card">
-          <span class="tag">连接</span>
-          <h3>端到端加密，能直连就直连</h3>
-          <p>网络允许时，客户端直接和你的电脑通信；不允许时，由公共中继转发——它转发的字节自己读不懂。</p>
+          <span class="tag">SSH</span>
+          <h3>需要时，给你一个真正的终端</h3>
+          <p>按需开启 SSH 转发，就能在同一条加密隧道上打开普通终端——命令行里用
+            <code>raemote ssh</code>，或者用 iOS App 里的 <strong>SSH Shell</strong>。
+            密钥、密码和策略仍然由你自己的 sshd 管。</p>
         </li>
         <li class="card">
           <span class="tag">连接</span>
-          <h3>在麻烦的网络里也能用</h3>
-          <p>支持配置出站 HTTP 代理，用于那些封掉常规路径的网络——酒店、校园、公司网络都算。</p>
+          <h3>端到端加密，能直连就直连</h3>
+          <p>网络允许时，客户端直接和你的电脑通信。在同一个 Wi-Fi 下，iOS App
+            会通过 Bonjour/mDNS 从第一次拨号就走直连；没有直连路径时，才由公共中继
+            转发——它转发的字节自己读不懂。</p>
+        </li>
+        <li class="card">
+          <span class="tag">连接</span>
+          <h3>受限网络里的代理</h3>
+          <p>服务端守护进程和 CLI 可以把 iroh 的中继与发现流量交给出站 HTTP 代理。
+            它不是 VPN，QUIC 数据通道不会走代理。iOS App 暂时还没有代理设置。</p>
         </li>
         <li class="card">
           <span class="tag">管控</span>
           <h3>谁进来由你决定</h3>
-          <p>查看已配对设备、给它们起名字、随时撤销，也可以在 App 或命令行里用一次性邀请码添加新设备。每台配对设备可以访问你的全部应用，或者只访问你允许的那些。</p>
+          <p>在命令行里查看、命名、限制和撤销已配对设备。iOS App 里可以给这台
+            设备起名，也可以用一次性邀请码添加另一台设备，但只能分享邀请者自己
+            拥有的权限。每台配对设备可以访问全部应用，或者只访问你允许的端口。</p>
         </li>
         <li class="card">
           <span class="tag">运维</span>
           <h3>方便自查</h3>
-          <p><code>raemote doctor</code> 会体检守护进程、权限、配置、发现和中继；<code>raemote logs</code> 能看到发生了什么。服务由 launchd 或 systemd 托管。</p>
+          <p><code>raemote doctor</code> 会体检守护进程、权限、配置、发现和中继；<code>raemote logs</code> 能看到发生了什么，iOS App 里也有实时的连接日志。服务由 launchd 或 systemd 托管。</p>
         </li>
         <li class="card">
           <span class="tag">信任</span>
@@ -240,21 +265,23 @@
       <p class="eyebrow">工作原理</p>
       <h2>两个组件，一条私有连接</h2>
       <p class="lede">一个叫 <code>raemoted</code> 的小型服务端跑在放着这些应用的电脑上；
-        客户端展示它发现了什么，并把它们打开——手机上的 Raemote App，或者浏览器里的
-        <code>raemote connect</code>。中间没有账号，也没有云服务。</p>
+        客户端展示它发现了什么，并把它们打开——iPhone 或 iPad 上的 Raemote App，
+        或者浏览器里的 <code>raemote connect</code>。中间没有账号，也没有云服务。</p>
       <figure>
-        <img src="../assets/diagram-how.svg" alt="示意图：手机与电脑上的 raemoted 之间建立端到端加密连接——能直连就直连，否则经过读不懂内容的公共中继；raemoted 再把请求反向代理到本机的各个网页应用。" width="960" height="400" loading="lazy">
+        <img src="../assets/diagram-how.svg" alt="示意图：Raemote App 与电脑上的 raemoted 之间建立端到端加密连接——能直连就直连，否则经过读不懂内容的公共中继；raemoted 再把请求反向代理到本机的各个网页应用。" width="960" height="400" loading="lazy">
         <figcaption>网络允许就直连，不允许就走中继。</figcaption>
       </figure>
       <details>
         <summary>技术细节</summary>
         <p>连接由 <a href="https://www.iroh.computer/" rel="noopener">iroh</a> over QUIC
         提供：两端互相发现并尝试直连，只有直连不可用时才动用公共中继。两种情况下都是端到端加密。</p>
-        <p>其上跑两套应用协议：<code>raemote/bind/0</code> 只负责用短期 token
+        <p>其上跑三套应用协议：<code>raemote/bind/0</code> 只负责用短期 token
         完成配对；<code>raemote/0</code> 提供一小套 HTTP 接口
         （<code>/_hub/catalog</code>、<code>/_hub/info</code>、
         <code>/_hub/devices</code>、<code>/_hub/discover</code>），并把
-        <code>/app/&lt;名字&gt;/…</code> 反向代理到应用真实地址。</p>
+        <code>/app/&lt;名字&gt;/…</code> 反向代理到应用真实地址；开启后
+        <code>raemote/ssh/0</code> 再把一条原始 SSH 字节流送到机器自己的
+        <code>sshd</code>。</p>
         <p>在客户端这一侧，每个应用有自己的本地回环源，设备上的其它程序碰不到它——
         iOS 上由每次启动都会变的密钥守护，浏览器客户端则校验请求的 Host。请求全程
         流式转发——请求体、上传、服务端推送和 WebSocket 都原样通过。</p>
@@ -266,15 +293,15 @@
     <div class="wrap">
       <p class="eyebrow">信任模型</p>
       <h2>只有你配对过的设备能进来</h2>
-      <p class="lede">配对只做一次。之后每台设备——你的手机、跑着 <code>raemote connect</code>
-        的电脑、朋友的手机——都凭各自的加密身份被识别：没有账号要登录，也没有密钥要保管。</p>
+      <p class="lede">配对只做一次。之后每台设备——你的 iPhone 或 iPad、跑着 <code>raemote connect</code>
+        的电脑、朋友的 iPad——都凭各自的加密身份被识别：没有账号要登录，也没有密钥要保管。</p>
       <figure>
-        <img src="../assets/diagram-trust.svg" alt="示意图：配对二维码里包含服务端身份和一个短期 token；手机出示一次 token，服务端把手机身份记录到磁盘；此后凭身份识别，随时可以撤销。" width="960" height="250" loading="lazy">
-        <figcaption>二维码只是一次性的引导，不是长期密钥。</figcaption>
+        <img src="../assets/diagram-trust.svg" alt="示意图：配对二维码里包含服务端身份和一个短期 token；设备出示一次 token，服务端把设备身份记录到磁盘；此后凭身份识别，随时可以撤销。" width="960" height="250" loading="lazy">
+        <figcaption>二维码只是短期的引导，不是长期密钥。</figcaption>
       </figure>
       <ul class="notlist yeslist">
-        <li>已配对身份保存在服务端；手机丢了，一条命令就能撤销。</li>
-        <li>每台配对设备都可以被限制成只访问你允许的应用；邀请只能缩小发出方自己的权限，绝不能扩大。</li>
+        <li>已配对身份保存在服务端；设备丢了，一条命令就能撤销。</li>
+        <li>每台配对设备都可以被限制成只访问你允许的端口；邀请只能缩小发出方自己的权限，绝不能扩大。</li>
         <li>配对失败次数过多会锁定该 token；token 自己也会过期。</li>
         <li>不会向公网暴露任何东西——只有配对过的设备能访问这些应用。</li>
       </ul>
@@ -287,8 +314,8 @@
     <div class="wrap">
       <p class="eyebrow">另一个客户端</p>
       <h2>在另一台电脑上的 Raemote：<code>raemote connect</code></h2>
-      <p><code>raemote connect</code> 是一个完整的客户端：用和 App 完全相同的链接、
-        完全相同的二维码、完全相同的加密隧道给电脑配对，再把你的应用放进桌面浏览器：</p>
+      <p><code>raemote connect</code> 是一个完整的客户端：用和 App 完全相同的配对链接、
+        完全相同的加密隧道给电脑配对，再把你的应用放进桌面浏览器：</p>
       <div class="copy">
         <button class="copybtn" type="button" data-copy hidden>复制</button>
 <pre><code>raemote connect              # 打开上次用的服务端
@@ -298,6 +325,75 @@ raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
         自己的回环端口，所以 URL、Cookie 和登录状态与在服务端完全一致。配对后的电脑
         会出现在 <code>raemote devices list</code> 里，和其它设备一样——可以起名字、
         用 <code>--ports</code> 限制、随时撤销。</p>
+    </div>
+  </section>
+
+  <section id="ssh">
+    <div class="wrap">
+      <p class="eyebrow">SSH</p>
+      <h2>同一条私有连接，也能开真正的终端</h2>
+      <p class="lede">光有网页应用有时不够。打开 SSH 转发后，Raemote 隧道就能把一条
+        普通的 SSH 会话送到你机器上自己的 <code>sshd</code>——路由器不用开端口，
+        不用另搭隧道，也没有第三方能读这些字节。</p>
+      <ul class="grid">
+        <li class="card">
+          <span class="tag">服务端</span>
+          <h3>打开一次</h3>
+          <p>SSH 转发默认关闭。在运行 Raemote 的电脑上：</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>复制</button>
+<pre><code>raemote config set sshd.enabled true
+raemote config set sshd.port 22   # 可选
+raemote reload</code></pre>
+          </div>
+          <p class="muted">本机需要有可通过回环地址访问的 SSH 服务。端口不是 22
+            就改这里；macOS 上在「共享」里打开「远程登录」。</p>
+        </li>
+        <li class="card">
+          <span class="tag">命令行</span>
+          <h3>还是你熟悉的 <code>ssh</code></h3>
+          <p>先用
+            <code>raemote connect '&lt;来自 raemote pair 的链接&gt;'</code>
+            给电脑配对，再打开终端：</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>复制</button>
+<pre><code>raemote ssh 'alice@&lt;服务端节点 ID&gt;'</code></pre>
+          </div>
+          <p class="muted">Raemote 会开一个临时回环端口交给系统的
+            <code>ssh</code>，密钥、ssh-agent 和密码提示都照常工作。这里也可以
+            用昵称或唯一的节点 ID 前缀。</p>
+        </li>
+        <li class="card">
+          <span class="tag">iOS</span>
+          <h3>App 里自带 SSH Shell</h3>
+          <p>配对后，开启了 SSH 的服务器详情页会出现 <strong>SSH Shell</strong>。
+            在 <strong>SSH Public Key</strong> 里生成由 Secure Enclave 保护的密钥，
+            把导出的那行加到目标账号的 <code>~/.ssh/authorized_keys</code>；
+            也可以直接用密码登录。</p>
+          <p class="muted">在 App 内切换标签页时会话不会断；离开 App
+            （或杀掉 App）后会话结束。</p>
+        </li>
+        <li class="card">
+          <span class="tag">文件</span>
+          <h3>scp、sftp、rsync</h3>
+          <p>用 OpenSSH 的 <code>ProxyCommand</code> 走同一条隧道：</p>
+          <div class="copy">
+            <button class="copybtn" type="button" data-copy hidden>复制</button>
+<pre><code>scp -o ProxyCommand="raemote ssh --proxy &lt;id&gt;" \
+    -o NoHostAuthenticationForLocalhost=yes \
+    ./file.txt alice@127.0.0.1:/home/alice/</code></pre>
+          </div>
+          <p class="muted"><code>sftp</code> 和
+            <code>rsync -e "ssh -o ProxyCommand=…"</code> 同理。</p>
+        </li>
+      </ul>
+      <div class="note warn">
+        <strong>SSH 是整台设备级别的开关。</strong> 一旦打开，每台已配对设备都能连
+        你的 sshd，应用端口权限限制不了 SSH。只对你信任、愿意给 shell 的设备打开。
+      </div>
+      <p class="muted">认证始终由你自己的 <code>sshd</code> 处理，Raemote
+        只负责加密地搬运字节。文件传输和 iOS 密钥的注意事项见
+        <a href="https://github.com/raemote/raemote_cli#ssh" rel="noopener">SSH 指南</a>。</p>
     </div>
   </section>
 
@@ -334,10 +430,14 @@ raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
     <div class="wrap wrap-narrow">
       <p class="eyebrow">说在前面</p>
       <h2>Raemote 今天到哪一步了</h2>
-      <p><strong>还没有、但正在做的：</strong></p>
+      <p><strong>目前还没有的：</strong></p>
       <ul class="notlist notlist-todo">
         <li>只提供 HTTPS 的应用（比如你已经配好证书的那些）暂时还连不上。
           不少自托管软件默认就是普通 HTTP，这类现在就能用。</li>
+        <li>iOS App 暂时还没有出站代理设置。CLI 里的代理选项只覆盖 iroh 的
+          中继/发现 HTTP(S) 流量，不覆盖 QUIC 数据通道。</li>
+        <li>App 可以给自己起名和邀请新设备，但查看、重命名、撤销其它已配对设备，
+          以及修改它们的权限，仍然只在命令行里。</li>
         <li>暂时还没有推送通知——需要打开 App 才会更新。</li>
         <li>应用需要运行在装了 Raemote 的那台机器上。</li>
       </ul>
@@ -345,8 +445,10 @@ raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
       <ul class="notlist">
         <li>不会把你的应用公开到公网上。</li>
         <li>不会替代应用自己的登录——每个应用你还是要自己登录。</li>
-        <li>保护不了一台已经被攻破的手机。</li>
-        <li>它不是文件传输工具，也不是远程桌面。</li>
+        <li>保护不了一台已经被攻破的设备。</li>
+        <li>它不是远程桌面，也不负责同步文件。开启 SSH 后可以用
+          <code>scp</code>/<code>sftp</code> 传文件，但那是你自己的 SSH
+          客户端在做这件事。</li>
       </ul>
       <p style="margin-top:20px"><a class="btn" href="get-started.html">看看安装步骤</a></p>
     </div>
@@ -361,7 +463,7 @@ raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
         <h3>Raemote</h3>
         <ul>
           <li><a href="get-started.html">快速开始</a></li>
-          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iPhone App（TestFlight）</a></li>
+          <li><a href="https://testflight.apple.com/join/3AQeWyUR" rel="noopener">iOS App（TestFlight）</a></li>
           <li><a href="https://github.com/raemote/raemote_cli" rel="noopener">服务端与 CLI（GitHub）</a></li>
           <li><a href="https://gitee.com/pppkin/raemote_cli" rel="noopener">服务端与 CLI（Gitee）</a></li>
         </ul>
@@ -379,6 +481,7 @@ raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
         <h3>文档</h3>
         <ul>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/how-it-works.md" rel="noopener">工作原理</a></li>
+          <li><a href="https://github.com/raemote/raemote_cli#ssh" rel="noopener">SSH 隧道</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/troubleshooting.md" rel="noopener">故障排查</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/threat-model.md" rel="noopener">威胁模型</a></li>
           <li><a href="https://github.com/raemote/raemote_cli/blob/main/docs/agent-install.md" rel="noopener">用 AI Agent 安装</a></li>

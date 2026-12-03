@@ -107,6 +107,8 @@
         <p>The installer puts <code>raemote</code> and <code>raemoted</code> in
           <code>~/.local/bin</code>, installs a background service (launchd on macOS,
           systemd on Linux), starts it, and prints your pairing link.</p>
+        <p>To upgrade later, run <code>raemote update</code>. The CLI checks for a
+          new release at most once a day and tells you when one is available.</p>
         <details>
           <summary>Installer options and AI agents</summary>
           <p>Useful flags: <code>--no-service</code>, <code>--bin-dir &lt;dir&gt;</code>,
@@ -240,6 +242,7 @@ raemote connect                              # reopen the last server</code></pr
             <tbody>
               <tr><td><code>raemote status</code></td><td>is the service running, and how many apps were found</td></tr>
               <tr><td><code>raemote doctor</code></td><td>health check: daemon, permissions, config, discovery, relay</td></tr>
+              <tr><td><code>raemote update</code></td><td>install the latest release in place (<code>--check</code> only reports)</td></tr>
               <tr><td><code>raemote discover</code></td><td>scan for apps right now (add <code>--verbose</code> to see what was skipped and why)</td></tr>
               <tr><td><code>raemote apps list</code></td><td>the merged app list, with where each entry came from</td></tr>
               <tr><td><code>raemote apps hide &lt;name&gt;</code></td><td>drop a false positive (<code>unhide</code> restores it)</td></tr>

@@ -46,8 +46,11 @@ product, update the pages in the same commit:
 - pairing, device management, discovery, and every `raemote connect` claim
   (`raemote_cli/README.md` — the `## Connect` section is the source of truth
   for the browser client's ports, flags and behaviour)
-- optional SSH forwarding, the iOS SSH Shell, and the `scp`/`sftp` ProxyCommand
-  examples (`raemote_cli/README.md` — the `## SSH` section)
+- optional SSH forwarding, the iOS SSH Shell and key-type choice, and the
+  `scp`/`sftp` ProxyCommand examples (`raemote_cli/README.md` — the `## SSH`
+  section; `raemote_ios/Raemote Connector/README.md` — SSH key choice)
+- push notifications and the Pro subscription (`raemote_cli/README.md` —
+  `## Push notifications`; `raemote_ios/Raemote Connector/README.md`)
 - the iOS feature list and the Safari "Not Secure Connection Warning" note
   (`raemote_ios/Raemote Connector/README.md`), including iPhone/iPad support,
   iOS/iPadOS 18.6 support, Local Network permission, the one-app-at-a-time

@@ -276,11 +276,11 @@ raemote ssh 'alice@mymachine_1'</code></pre>
           password prompts, keys and ssh-agent behave as usual.</p>
         <div class="note">
           <strong>In the iOS app</strong>, a server with SSH enabled shows an
-          <strong>SSH Shell</strong> button. <strong>SSH Public Key</strong>
-          generates a Secure Enclave-backed key; add the exported line to that
-          account's <code>~/.ssh/authorized_keys</code>, or use password login. A
-          session keeps running while you switch tabs inside the app; leaving the
-          app ends it.
+          <strong>SSH Shell</strong> button. <strong>SSH Public Key</strong> asks
+          which key type to create; add the exported line to that account's
+          <code>~/.ssh/authorized_keys</code>, or use password login. A session
+          keeps running while you switch tabs inside the app; leaving the app
+          ends it.
         </div>
         <p>File transfer works through the same tunnel as an OpenSSH
           <code>ProxyCommand</code>:</p>

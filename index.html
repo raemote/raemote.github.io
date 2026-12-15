@@ -406,9 +406,9 @@ raemote reload</code></pre>
           <span class="tag">iOS</span>
           <h3>SSH Shell, built in</h3>
           <p>A paired server with SSH enabled gets an <strong>SSH Shell</strong>
-            button. Generate a Secure Enclave-backed key in <strong>SSH Public
-            Key</strong> and add the exported line to
-            <code>~/.ssh/authorized_keys</code>, or sign in with a password.</p>
+            button. In <strong>SSH Public Key</strong>, choose a key type and add
+            the exported line to <code>~/.ssh/authorized_keys</code>, or sign in
+            with a password.</p>
           <p class="muted">A session keeps running while you switch tabs inside the
             app. Leaving the app (or killing it) ends it.</p>
         </li>
@@ -484,7 +484,8 @@ raemote reload</code></pre>
         <li>The app can name itself and invite a new device, but listing, renaming
           or revoking other paired devices, and changing their access, is still
           CLI-only.</li>
-        <li>No push notifications yet — you open the app to check.</li>
+        <li>Push notifications are opt-in and still early — they need a push relay
+          and APNs setup on the server side.</li>
         <li>Apps need to run on the machine Raemote is installed on.</li>
       </ul>
       <p style="margin-top:20px"><strong>And never:</strong></p>

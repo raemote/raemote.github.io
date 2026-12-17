@@ -79,11 +79,14 @@
           it looks for apps: it asks each local port for its page and keeps the ones that
           answer with a real web page. So if it loads for you, Raemote will find it.
         </div>
-        <p>Raemote speaks plain HTTP — what a lot of self-hosted software serves out of
-          the box. An app you've already put behind HTTPS with a certificate won't be
-          reachable yet; that's the next thing we're building.</p>
+        <p>Raemote probes both plain HTTP and HTTPS, including local certificates on
+          discovered listeners. If your app sits behind a reverse-proxy vhost, add it
+          with <code>raemote expose https://&lt;hostname&gt; --name &lt;name&gt;</code> — the hostname is
+          sent as <code>Host</code>/SNI while the connection still goes to loopback. Use
+          <code>--insecure</code> for a self-signed local certificate.</p>
         <p>Nothing loading yet? That's fine — you can also add one by hand later with
-          <code>raemote apps add &lt;name&gt; &lt;port&gt;</code>.</p>
+          <code>raemote apps add &lt;name&gt; &lt;port&gt;</code>, or <code>raemote expose</code> a temporary
+          app for the daemon's lifetime (<code>--ttl</code> expires it, <code>--persist</code> saves it).</p>
         <h3 style="margin-top:20px">You'll also need</h3>
         <ul>
           <li>A Mac (Apple Silicon or Intel) or a Linux machine (x86_64 or arm64 —
@@ -241,6 +244,7 @@ raemote devices access &lt;id&gt; --all</code></pre>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
 <pre><code>raemote apps add jellyfin 8096
+raemote expose http://jellyfin.internal --name jellyfin
 raemote apps list</code></pre>
         </div>
       </div>
@@ -405,8 +409,8 @@ raemote alerts status                 # disk threshold, deadlines and update che
           <table>
             <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
             <tbody>
-              <tr><td>An app isn't listed</td><td><code>raemote discover --verbose</code> to see why it was skipped; then <code>raemote apps add &lt;name&gt; &lt;port&gt;</code></td></tr>
-              <tr><td>The app can't be reached</td><td>check it answers <code>http://localhost:&lt;port&gt;</code>; HTTPS-only apps are not supported yet</td></tr>
+              <tr><td>An app isn't listed</td><td><code>raemote discover --verbose</code> to see why it was skipped; pin a port with <code>raemote apps add &lt;name&gt; &lt;port&gt;</code>, or a reverse-proxy vhost with <code>raemote expose https://&lt;host&gt; --name &lt;name&gt;</code> (add <code>--insecure</code> for a local certificate)</td></tr>
+              <tr><td>The app can't be reached</td><td>check it answers <code>http://localhost:&lt;port&gt;</code> (or the vhost URL); for an HTTPS-only app use <code>raemote expose https://…</code></td></tr>
               <tr><td>The app says it is not authorized</td><td>it was revoked, or the server's identity changed — run <code>raemote pair</code> again and re-scan</td></tr>
               <tr><td>iOS asks for Local Network access</td><td>allow it: that is the Bonjour/mDNS path used to reach a paired server directly on the same Wi-Fi; declining does not unpair, it just skips that fast route</td></tr>
               <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, check the device has an SSH grant (<code>raemote devices list</code> / <code>raemote devices access &lt;id&gt; --ssh</code>), then <code>raemote reload</code></td></tr>

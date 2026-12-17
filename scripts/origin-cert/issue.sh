@@ -8,7 +8,7 @@
 #     DNS-only (no Cloudflare proxy) — add once in the Cloudflare dashboard.
 #   - CLOUDFLARE_DNS_API_TOKEN in the environment: a Cloudflare API token with
 #     Zone:Read + DNS:Edit on pulsealkaid.com. Never commit the token.
-#   - docker (amd64/arm64) with network access, or lego on PATH.
+#   - docker (amd64/arm64) with network access, or lego v5 on PATH.
 #
 # The published private key is intentionally public: the wildcard namespace
 # only resolves to loopback, so it enables no network man-in-the-middle.
@@ -31,19 +31,25 @@ mkdir -p "$ACME_HOME" "$OUT"
 
 if command -v lego >/dev/null 2>&1; then
   LEGO_PATH="$ACME_HOME"
-  run_lego() { lego "$@"; }
+  # lego v5 moved global flags (including --accept-tos) under `run`.
+  if lego --version 2>&1 | grep -qE 'version v?5(\.|$)'; then
+    run_lego() { lego run "$@"; }
+  else
+    run_lego() { lego "$@" run; }
+  fi
 else
   LEGO_PATH="/data"
+  # Pin the v5.10.3 image digest; `latest` moved to v5 and changed the CLI.
   run_lego() {
     docker run --rm -v "$ACME_HOME:/data" \
       -e CLOUDFLARE_DNS_API_TOKEN \
       -e CLOUDFLARE_ZONE_API_TOKEN \
-      goacme/lego:latest "$@"
+      goacme/lego@sha256:0fa29493509862be957ae838f71b1694dc62f57bd39deedad339b9d62d43bbf3 run "$@"
   }
 fi
 
 run_lego --accept-tos --email "$EMAIL" --dns cloudflare \
-  --domains "*.${DOMAIN}" --path "$LEGO_PATH" run
+  --domains "*.${DOMAIN}" --path "$LEGO_PATH"
 
 CERT_FILE="$ACME_HOME/certificates/_.${DOMAIN}.crt"
 KEY_FILE="$ACME_HOME/certificates/_.${DOMAIN}.key"

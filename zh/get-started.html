@@ -312,9 +312,24 @@ raemote notify "&lt;手机节点 ID 或名字&gt;" --title "终端" --content "�
 raemote notify "&lt;手机节点 ID 或名字&gt;" --title "预览" --content "点开看看" --app my-app --path /dashboard</code></pre>
         </div>
         <p><code>--private</code> 在锁屏上隐藏内容预览；<code>--dry-run</code>
-          只在本地校验并加密；<code>raemote status</code> 会显示缓存的套餐和中继状态。
-          App 里的 <strong>Notifications（通知）</strong> 标签页保留最近 100 条通知和
-          当天额度。</p>
+          只在本地校验并加密；<code>raemote notify --all</code> 推给所有已注册推送的设备；
+          <code>raemote status</code> 会显示缓存的套餐和中继状态。App 里的
+          <strong>Notifications（通知）</strong> 标签页保留最近 100 条通知和当天额度。</p>
+        <p>日常事件无需手写 cron 也能推送：</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>复制</button>
+<pre><code>raemote webhook enable                 # 本机 POST /v1/notify，带 bearer token
+curl -H "Authorization: Bearer $(raemote webhook token)" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"备份完成","content":"夜间备份已结束"}' \
+  http://127.0.0.1:7789/v1/notify
+raemote alerts deadline add "备份" --date 2027-01-01
+raemote alerts status                 # 磁盘阈值、到期日和更新检查</code></pre>
+        </div>
+        <p>webhook 默认只监听回环地址（<code>--lan</code> 可开放给局域网并给出警告）。
+          内置提醒会推送磁盘告急、临近或过期的到期日以及新版本发布。Home Assistant 的
+          <code>rest_command</code> + automation 配方和 systemd timer 示例见
+          <a href="https://github.com/raemote/raemote_cli#push-notifications" rel="noopener">CLI README</a>。</p>
         <div class="note">
           <strong>免费档与 Pro。</strong> 免费档每天可发 50 条通知、绑定 2 台设备、
           1 台服务器；<strong>Raemote Pro</strong> 提高到每天 5000 条、10 台设备、
@@ -342,6 +357,9 @@ raemote notify "&lt;手机节点 ID 或名字&gt;" --title "预览" --content "�
               <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>把该设备限制在指定端口（<code>--all</code> 恢复全部）</td></tr>
               <tr><td><code>raemote ssh &lt;id&gt;</code></td><td>通过隧道登录 SSH（用户名默认是 <code>$USER</code>；加 <code>--proxy</code> 给 scp/sftp 用）</td></tr>
               <tr><td><code>raemote notify &lt;设备&gt; --title … --content …</code></td><td>给配对的 iPhone 或 iPad 发一条加密推送通知</td></tr>
+              <tr><td><code>raemote notify --all --title … --content …</code></td><td>推给所有已注册推送的设备</td></tr>
+              <tr><td><code>raemote webhook enable | status | token</code></td><td>带 token 的本机 HTTP 入口，供脚本和 Home Assistant 使用</td></tr>
+              <tr><td><code>raemote alerts deadline add &lt;名字&gt; --date YYYY-MM-DD</code></td><td>内置磁盘、到期日与更新提醒</td></tr>
               <tr><td><code>raemote servers list</code></td><td>查看 <code>connect</code> 和 <code>ssh</code> 记住的服务端及昵称</td></tr>
               <tr><td><code>raemote servers rename &lt;id&gt; &lt;昵称&gt;</code></td><td>给记住的服务端起个短名字，供 <code>connect</code> 和 <code>ssh</code> 使用</td></tr>
               <tr><td><code>raemote config set name "Mac mini"</code></td><td>改服务端在已配对设备上显示的名字</td></tr>
@@ -369,7 +387,7 @@ raemote notify "&lt;手机节点 ID 或名字&gt;" --title "预览" --content "�
               <tr><td>应用打不开</td><td>确认它能在 <code>http://localhost:&lt;端口&gt;</code> 上响应；只提供 HTTPS 的应用暂不支持</td></tr>
               <tr><td>App 提示未被授权</td><td>它被撤销过，或服务端身份变了——重新运行 <code>raemote pair</code> 再扫一次</td></tr>
               <tr><td>iOS 询问「本地网络」权限</td><td>请允许：这是 Bonjour/mDNS 在同一 Wi-Fi 下直连已配对服务端的路径；拒绝不会解除配对，只会跳过这条快路</td></tr>
-              <tr><td>没有 SSH Shell，或 SSH 被拒绝</td><td>先在服务端开启：<code>raemote config set sshd.enabled true</code>，确认 sshd 监听在 <code>127.0.0.1:&lt;端口&gt;</code>，再 <code>raemote reload</code></td></tr>
+              <tr><td>没有 SSH Shell，或 SSH 被拒绝</td><td>先在服务端开启：<code>raemote config set sshd.enabled true</code>，确认 sshd 监听在 <code>127.0.0.1:&lt;端口&gt;</code>，再确认该设备有 SSH 授权（<code>raemote devices list</code> / <code>raemote devices access &lt;id&gt; --ssh</code>），最后 <code>raemote reload</code></td></tr>
               <tr><td>收不到推送通知</td><td>在 App 里确认该服务器的 Notifications 开关已打开并显示 Registered，再发一条测试通知；在服务端运行 <code>raemote status</code>，查看 push 那一行和套餐刷新错误</td></tr>
               <tr><td>doctor 说中继连不上</td><td>在服务端所在网络为「中继 / 发现」设置出站代理：<code>raemote config set network.proxy http://host:port</code>，然后 <code>raemote restart</code>。QUIC 数据通道不会走这个代理。iOS App 暂时没有代理设置</td></tr>
               <tr><td>提示「无法下载安全源证书」（Couldn't download the secure-origin certificate）</td><td>App 会下载一次共享回环证书并缓存；检查手机网络后点重试即可</td></tr>

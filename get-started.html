@@ -330,9 +330,26 @@ raemote notify "&lt;phone-node-id|name&gt;" --title "Shell" --content "Session r
 raemote notify "&lt;phone-node-id|name&gt;" --title "Preview" --content "Open" --app my-app --path /dashboard</code></pre>
         </div>
         <p><code>--private</code> hides the preview on the lock screen; <code>--dry-run</code>
-          validates and encrypts locally; <code>raemote status</code> shows the cached
-          plan and relay state. The <strong>Notifications</strong> tab keeps the newest
-          100 entries and today's quota.</p>
+          validates and encrypts locally; <code>raemote notify --all</code> reaches every
+          push-registered device; <code>raemote status</code> shows the cached plan and
+          relay state. The <strong>Notifications</strong> tab keeps the newest 100 entries
+          and today's quota.</p>
+        <p>Everyday events can push without a cron script:</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote webhook enable                 # local POST /v1/notify with a bearer token
+curl -H "Authorization: Bearer $(raemote webhook token)" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Backup done","content":"Nightly backup finished"}' \
+  http://127.0.0.1:7789/v1/notify
+raemote alerts deadline add "Backup" --date 2027-01-01
+raemote alerts status                 # disk threshold, deadlines and update checks</code></pre>
+        </div>
+        <p>The webhook binds loopback by default (<code>--lan</code> opens it to the LAN
+          with a warning). Built-in alerts announce new disk pressure, upcoming deadlines
+          and a new Raemote release. A Home Assistant <code>rest_command</code> +
+          automation recipe and systemd timer example are in the
+          <a href="https://github.com/raemote/raemote_cli#push-notifications" rel="noopener">CLI README</a>.</p>
         <div class="note">
           <strong>Free and Pro.</strong> The free tier allows 50 notifications a day,
           2 devices and 1 server; <strong>Raemote Pro</strong> raises these to 5000 a
@@ -361,6 +378,9 @@ raemote notify "&lt;phone-node-id|name&gt;" --title "Preview" --content "Open" -
               <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>limit a device to specific ports (<code>--all</code> restores everything)</td></tr>
               <tr><td><code>raemote ssh &lt;id&gt;</code></td><td>open an SSH login over the tunnel (user defaults to <code>$USER</code>; add <code>--proxy</code> for scp/sftp)</td></tr>
               <tr><td><code>raemote notify &lt;device&gt; --title … --content …</code></td><td>send an encrypted push notification to a paired iPhone or iPad</td></tr>
+              <tr><td><code>raemote notify --all --title … --content …</code></td><td>fan out to every push-registered device</td></tr>
+              <tr><td><code>raemote webhook enable | status | token</code></td><td>token-protected local HTTP intake for scripts and Home Assistant</td></tr>
+              <tr><td><code>raemote alerts deadline add &lt;name&gt; --date YYYY-MM-DD</code></td><td>built-in disk, deadline and update alerts</td></tr>
               <tr><td><code>raemote servers list</code></td><td>servers remembered by <code>connect</code> and <code>ssh</code>, with their nicknames</td></tr>
               <tr><td><code>raemote servers rename &lt;id&gt; &lt;nickname&gt;</code></td><td>give a remembered server a short name for <code>connect</code> and <code>ssh</code></td></tr>
               <tr><td><code>raemote config set name "Mac mini"</code></td><td>rename the server as paired devices see it</td></tr>
@@ -389,7 +409,7 @@ raemote notify "&lt;phone-node-id|name&gt;" --title "Preview" --content "Open" -
               <tr><td>The app can't be reached</td><td>check it answers <code>http://localhost:&lt;port&gt;</code>; HTTPS-only apps are not supported yet</td></tr>
               <tr><td>The app says it is not authorized</td><td>it was revoked, or the server's identity changed — run <code>raemote pair</code> again and re-scan</td></tr>
               <tr><td>iOS asks for Local Network access</td><td>allow it: that is the Bonjour/mDNS path used to reach a paired server directly on the same Wi-Fi; declining does not unpair, it just skips that fast route</td></tr>
-              <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, then <code>raemote reload</code></td></tr>
+              <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, check the device has an SSH grant (<code>raemote devices list</code> / <code>raemote devices access &lt;id&gt; --ssh</code>), then <code>raemote reload</code></td></tr>
               <tr><td>Notifications don't arrive</td><td>in the app, check the server's Notifications toggle is on and shows Registered, then send a test; on the server run <code>raemote status</code> and read the push line and any plan refresh error</td></tr>
               <tr><td>Doctor reports the relay unreachable</td><td>on the server's network, set an outbound proxy for relay/discovery: <code>raemote config set network.proxy http://host:port</code> then <code>raemote restart</code>. This does not proxy the QUIC data path. The iOS app has no proxy setting yet</td></tr>
               <tr><td>“Couldn't download the secure-origin certificate”</td><td>the app fetches the shared loopback certificate once and caches it; check the phone's network connection and tap Try Again</td></tr>

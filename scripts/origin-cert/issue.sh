@@ -41,7 +41,9 @@ else
   LEGO_PATH="/data"
   # Pin the v5.10.3 image digest; `latest` moved to v5 and changed the CLI.
   run_lego() {
-    docker run --rm -v "$ACME_HOME:/data" \
+    # Run as the host user: lego creates its storage folders 0700 and files
+    # 0600, so files written as root would be unreadable to the workflow.
+    docker run --rm --user "$(id -u):$(id -g)" -v "$ACME_HOME:/data" \
       -e CLOUDFLARE_DNS_API_TOKEN \
       -e CLOUDFLARE_ZONE_API_TOKEN \
       goacme/lego@sha256:0fa29493509862be957ae838f71b1694dc62f57bd39deedad339b9d62d43bbf3 run "$@"

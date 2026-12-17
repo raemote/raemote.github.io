@@ -320,11 +320,13 @@
           <code>/app/&lt;name&gt;/…</code> to the app's real address; and
           <code>raemote/ssh/0</code> carries one raw SSH byte stream to the machine's
           own <code>sshd</code> when you enable it.</p>
-        <p>On the client's side, a loopback proxy gives each app its own origin, so
-          nothing else on the device can reach it — on iOS it is gated by a
-          per-launch secret, in the browser client by a host check. Requests are
-          streamed — bodies, uploads, server-sent events and WebSockets all pass
-          through untouched.</p>
+        <p>On the client's side, a loopback proxy gives each app its own stable,
+          publicly trusted HTTPS origin (`https://<app>-<node8>.r.pulsealkaid.com`),
+          so every app gets its own secure cookie jar, Passkeys and PWA support —
+          and nothing else on the device can reach it: on iOS the proxy is gated
+          by a per-launch secret, in the browser client by a host check. Requests
+          are streamed — bodies, uploads, server-sent events and WebSockets all
+          pass through untouched.</p>
       </details>
     </div>
   </section>
@@ -366,9 +368,10 @@
 <pre><code>raemote connect              # reopen the last server
 raemote connect '&lt;link from raemote pair&gt;'</code></pre>
       </div>
-      <p class="muted">The app list is served on <code>127.0.0.1:7788</code> and every app
-        gets its own loopback port, so URLs, cookies and logins behave exactly as they
-        do on the server. The paired computer appears in
+      <p class="muted">The app list is served on
+        <code>https://apps-&lt;node8&gt;.r.pulsealkaid.com:7788</code> and every app
+        gets its own trusted HTTPS origin, so URLs, cookies and logins behave
+        exactly as they do on the server. The paired computer appears in
         <code>raemote devices list</code> like any other device — name it, restrict it
         with <code>--ports</code>, revoke it.</p>
     </div>

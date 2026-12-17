@@ -290,7 +290,9 @@
         <code>/app/&lt;名字&gt;/…</code> 反向代理到应用真实地址；开启后
         <code>raemote/ssh/0</code> 再把一条原始 SSH 字节流送到机器自己的
         <code>sshd</code>。</p>
-        <p>在客户端这一侧，每个应用有自己的本地回环源，设备上的其它程序碰不到它——
+        <p>在客户端这一侧，每个应用有自己的稳定、受公开信任的 HTTPS 源
+          （<code>https://&lt;app&gt;-&lt;node8&gt;.r.pulsealkaid.com</code>），
+          设备上的其它程序碰不到它——
         iOS 上由每次启动都会变的密钥守护，浏览器客户端则校验请求的 Host。请求全程
         流式转发——请求体、上传、服务端推送和 WebSocket 都原样通过。</p>
       </details>
@@ -329,10 +331,11 @@
 <pre><code>raemote connect              # 打开上次用的服务端
 raemote connect '&lt;来自 raemote pair 的链接&gt;'</code></pre>
       </div>
-      <p class="muted">应用列表跑在 <code>127.0.0.1:7788</code>，每个应用还会分到一个
-        自己的回环端口，所以 URL、Cookie 和登录状态与在服务端完全一致。配对后的电脑
-        会出现在 <code>raemote devices list</code> 里，和其它设备一样——可以起名字、
-        用 <code>--ports</code> 限制、随时撤销。</p>
+      <p class="muted">应用列表跑在
+        <code>https://apps-&lt;node8&gt;.r.pulsealkaid.com:7788</code>，每个应用都有
+        自己受信任的 HTTPS 源，所以 URL、Cookie 和登录状态与在服务端完全一致。
+        配对后的电脑会出现在 <code>raemote devices list</code> 里，和其它设备
+        一样——可以起名字、用 <code>--ports</code> 限制、随时撤销。</p>
     </div>
   </section>
 

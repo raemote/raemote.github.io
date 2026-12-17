@@ -139,14 +139,6 @@
         <p class="muted">Another computer is an equal option: <code>raemote connect</code>
           pairs it and serves these same apps — <a href="#laptop">step&nbsp;6</a>.
           One link can pair both.</p>
-        <div class="note">
-          <strong>The first time you open an app, does Safari show a “Not Secure
-          Connection” page?</strong> That is Safari's own warning for the plain-HTTP
-          loopback address Raemote uses inside the app — the hop to your computer is
-          still end-to-end encrypted. Turn it off in
-          <em>Settings → Apps → Safari → Privacy &amp; Security → Not Secure Connection
-          Warning</em>.
-        </div>
       </div>
 
       <div class="step-block" id="pair">
@@ -244,12 +236,13 @@ raemote apps list</code></pre>
 <pre><code>raemote connect '&lt;link from raemote pair&gt;'   # pair and open
 raemote connect                              # reopen the last server</code></pre>
         </div>
-        <p>The app list is served on <code>127.0.0.1:7788</code> (move it with
-          <code>--port</code>), and every app gets its own loopback port so its URLs,
-          cookies and logins behave exactly as they do on the server. The paired
-          computer appears in <code>raemote devices list</code> like any other device —
-          name it, restrict it, revoke it. <code>--no-open</code> skips launching
-          the browser.</p>
+        <p>The app list is served on
+          <code>https://apps-&lt;node8&gt;.r.pulsealkaid.com:7788</code> (move it
+          with <code>--port</code>), and every app gets its own trusted HTTPS origin
+          so its URLs, cookies and logins behave exactly as they do on the server.
+          The paired computer appears in <code>raemote devices list</code> like any
+          other device — name it, restrict it, revoke it. <code>--no-open</code>
+          skips launching the browser.</p>
       </div>
 
       <div class="step-block" id="ssh">
@@ -379,7 +372,7 @@ raemote notify "&lt;phone-node-id|name&gt;" --title "Preview" --content "Open" -
               <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, then <code>raemote reload</code></td></tr>
               <tr><td>Notifications don't arrive</td><td>in the app, check the server's Notifications toggle is on and shows Registered, then send a test; on the server run <code>raemote status</code> and read the push line and any plan refresh error</td></tr>
               <tr><td>Doctor reports the relay unreachable</td><td>on the server's network, set an outbound proxy for relay/discovery: <code>raemote config set network.proxy http://host:port</code> then <code>raemote restart</code>. This does not proxy the QUIC data path. The iOS app has no proxy setting yet</td></tr>
-              <tr><td>Safari shows a “Not Secure” page</td><td>that is Safari's loopback warning for an app's local HTTP origin; switch it off in Settings as noted above</td></tr>
+              <tr><td>“Couldn't download the secure-origin certificate”</td><td>the app fetches the shared loopback certificate once and caches it; check the phone's network connection and tap Try Again</td></tr>
               <tr><td>Nothing works after editing config</td><td><code>raemote reload</code> for most settings, <code>raemote restart</code> for network or identity changes</td></tr>
             </tbody>
           </table>

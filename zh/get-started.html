@@ -134,12 +134,6 @@
           （iOS/iPadOS&nbsp;18.6+），然后打开。不用注册账号，也不用填任何信息。</p>
         <p class="muted">另一台电脑是同等的选择：<code>raemote connect</code> 会给它
           配对、提供同样的应用——<a href="#laptop">第 6 步</a>。同一个链接可以两者都配对。</p>
-        <div class="note">
-          <strong>第一次点开某个网页应用时，出现 Safari 的「非安全连接」提示页？</strong>
-          那是 Safari 对 Raemote 在 App 内部使用的 HTTP 回环地址发出的提示——
-          到你电脑的那一跳依然是端到端加密的。可以关掉它：
-          <em>设置 → App → Safari → 隐私与安全性 → 非安全连接警告</em>。
-        </div>
       </div>
 
       <div class="step-block" id="pair">
@@ -230,10 +224,12 @@ raemote apps list</code></pre>
 <pre><code>raemote connect '&lt;来自 raemote pair 的链接&gt;'   # 配对并打开
 raemote connect                              # 打开上次用的服务端</code></pre>
         </div>
-        <p>应用列表跑在 <code>127.0.0.1:7788</code>（用 <code>--port</code> 改端口），
-          每个应用还会分到自己的回环端口，所以 URL、Cookie 和登录状态与在服务端
-          一致。配对后的电脑会出现在 <code>raemote devices list</code> 里，和其它
-          设备一样——可以起名字、限制、撤销。加 <code>--no-open</code> 可以不自动打开浏览器。</p>
+        <p>应用列表跑在
+          <code>https://apps-&lt;node8&gt;.r.pulsealkaid.com:7788</code>
+          （用 <code>--port</code> 改端口），每个应用还有自己受信任的 HTTPS 源，
+          所以 URL、Cookie 和登录状态与在服务端一致。配对后的电脑会出现在
+          <code>raemote devices list</code> 里，和其它设备一样——可以起名字、限制、
+          撤销。加 <code>--no-open</code> 可以不自动打开浏览器。</p>
       </div>
 
       <div class="step-block" id="ssh">
@@ -359,7 +355,7 @@ raemote notify "&lt;手机节点 ID 或名字&gt;" --title "预览" --content "�
               <tr><td>没有 SSH Shell，或 SSH 被拒绝</td><td>先在服务端开启：<code>raemote config set sshd.enabled true</code>，确认 sshd 监听在 <code>127.0.0.1:&lt;端口&gt;</code>，再 <code>raemote reload</code></td></tr>
               <tr><td>收不到推送通知</td><td>在 App 里确认该服务器的 Notifications 开关已打开并显示 Registered，再发一条测试通知；在服务端运行 <code>raemote status</code>，查看 push 那一行和套餐刷新错误</td></tr>
               <tr><td>doctor 说中继连不上</td><td>在服务端所在网络为「中继 / 发现」设置出站代理：<code>raemote config set network.proxy http://host:port</code>，然后 <code>raemote restart</code>。QUIC 数据通道不会走这个代理。iOS App 暂时没有代理设置</td></tr>
-              <tr><td>Safari 显示「非安全」页面</td><td>这是 Safari 对应用本地 HTTP 源的提示，按上文在设置里关掉即可</td></tr>
+              <tr><td>提示「无法下载安全源证书」（Couldn't download the secure-origin certificate）</td><td>App 会下载一次共享回环证书并缓存；检查手机网络后点重试即可</td></tr>
               <tr><td>改完配置没生效</td><td>多数设置用 <code>raemote reload</code>；网络或身份相关的改动要 <code>raemote restart</code></td></tr>
             </tbody>
           </table>

@@ -57,6 +57,7 @@
           <li><a href="#use">Use it</a></li>
           <li><a href="#laptop">Use it from another computer</a></li>
           <li><a href="#ssh">Terminal over the tunnel (optional)</a></li>
+          <li><a href="#notifications">Notifications (optional)</a></li>
           <li><a href="#operate">Day-to-day commands</a></li>
           <li><a href="#trouble">If something looks wrong</a></li>
           <li><a href="#remove">Remove it</a></li>
@@ -299,8 +300,38 @@ raemote ssh 'alice@mymachine_1'</code></pre>
         </div>
       </div>
 
+      <div class="step-block" id="notifications">
+        <h2><span class="n">8</span> Notifications <span class="muted">(optional)</span></h2>
+        <p>Raemote can push end-to-end encrypted notifications to a paired iPhone or
+          iPad — a finished build, a ready SSH session, or a link straight into an app.</p>
+        <p>In the iOS app, open the server and choose <strong>Notifications</strong>,
+          then turn it on. The official build uses Raemote's hosted relay and
+          entitlement service: the app creates an invisible account, installs a
+          server-scoped credential over the encrypted connection, and registers this
+          phone. <strong>Send Test Notification</strong> confirms the path.</p>
+        <p>Send one from the computer:</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>Copy</button>
+<pre><code>raemote notify "&lt;phone-node-id|name&gt;" --title "Build finished" --content "All green"
+raemote notify "&lt;phone-node-id|name&gt;" --title "Shell" --content "Session ready" --ssh
+raemote notify "&lt;phone-node-id|name&gt;" --title "Preview" --content "Open" --app my-app --path /dashboard</code></pre>
+        </div>
+        <p><code>--private</code> hides the preview on the lock screen; <code>--dry-run</code>
+          validates and encrypts locally; <code>raemote status</code> shows the cached
+          plan and relay state. The <strong>Notifications</strong> tab keeps the newest
+          100 entries and today's quota.</p>
+        <div class="note">
+          <strong>Free and Pro.</strong> The free tier allows 50 notifications a day,
+          2 devices and 1 server; <strong>Raemote Pro</strong> raises these to 5000 a
+          day, 10 devices and 10 servers. Tunnelling, SSH and encryption stay free.
+          Self-hosters can deploy
+          <a href="https://github.com/raemote/raemote_push_relay" rel="noopener">raemote_push_relay</a>
+          and build the app with their own relay and entitlement URLs.
+        </div>
+      </div>
+
       <div class="step-block" id="operate">
-        <h2><span class="n">8</span> Day-to-day commands</h2>
+        <h2><span class="n">9</span> Day-to-day commands</h2>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -316,6 +347,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
               <tr><td><code>raemote devices revoke &lt;id&gt;</code></td><td>cut a device off immediately</td></tr>
               <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>limit a device to specific ports (<code>--all</code> restores everything)</td></tr>
               <tr><td><code>raemote ssh &lt;id&gt;</code></td><td>open an SSH login over the tunnel (user defaults to <code>$USER</code>; add <code>--proxy</code> for scp/sftp)</td></tr>
+              <tr><td><code>raemote notify &lt;device&gt; --title … --content …</code></td><td>send an encrypted push notification to a paired iPhone or iPad</td></tr>
               <tr><td><code>raemote servers list</code></td><td>servers remembered by <code>connect</code> and <code>ssh</code>, with their nicknames</td></tr>
               <tr><td><code>raemote servers rename &lt;id&gt; &lt;nickname&gt;</code></td><td>give a remembered server a short name for <code>connect</code> and <code>ssh</code></td></tr>
               <tr><td><code>raemote config set name "Mac mini"</code></td><td>rename the server as paired devices see it</td></tr>
@@ -327,7 +359,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
       </div>
 
       <div class="step-block" id="trouble">
-        <h2><span class="n">9</span> If something looks wrong</h2>
+        <h2><span class="n">10</span> If something looks wrong</h2>
         <p>Start here:</p>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
@@ -345,6 +377,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
               <tr><td>The app says it is not authorized</td><td>it was revoked, or the server's identity changed — run <code>raemote pair</code> again and re-scan</td></tr>
               <tr><td>iOS asks for Local Network access</td><td>allow it: that is the Bonjour/mDNS path used to reach a paired server directly on the same Wi-Fi; declining does not unpair, it just skips that fast route</td></tr>
               <tr><td>SSH Shell is missing, or SSH is refused</td><td>enable it on the server (<code>raemote config set sshd.enabled true</code>), confirm sshd listens on <code>127.0.0.1:&lt;port&gt;</code>, then <code>raemote reload</code></td></tr>
+              <tr><td>Notifications don't arrive</td><td>in the app, check the server's Notifications toggle is on and shows Registered, then send a test; on the server run <code>raemote status</code> and read the push line and any plan refresh error</td></tr>
               <tr><td>Doctor reports the relay unreachable</td><td>on the server's network, set an outbound proxy for relay/discovery: <code>raemote config set network.proxy http://host:port</code> then <code>raemote restart</code>. This does not proxy the QUIC data path. The iOS app has no proxy setting yet</td></tr>
               <tr><td>Safari shows a “Not Secure” page</td><td>that is Safari's loopback warning for an app's local HTTP origin; switch it off in Settings as noted above</td></tr>
               <tr><td>Nothing works after editing config</td><td><code>raemote reload</code> for most settings, <code>raemote restart</code> for network or identity changes</td></tr>
@@ -356,7 +389,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
       </div>
 
       <div class="step-block" id="remove">
-        <h2><span class="n">10</span> Remove it</h2>
+        <h2><span class="n">11</span> Remove it</h2>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>Copy</button>
 <pre><code>curl -fsSL https://github.com/raemote/raemote_cli/raw/main/install.sh | sh -s -- --uninstall</code></pre>

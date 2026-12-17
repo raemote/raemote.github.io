@@ -56,6 +56,7 @@
           <li><a href="#use">开始使用</a></li>
           <li><a href="#laptop">在另一台电脑上使用</a></li>
           <li><a href="#ssh">通过隧道开终端（可选）</a></li>
+          <li><a href="#notifications">通知（可选）</a></li>
           <li><a href="#operate">常用命令</a></li>
           <li><a href="#trouble">出问题了</a></li>
           <li><a href="#remove">卸载</a></li>
@@ -282,14 +283,43 @@ raemote ssh 'alice@mymachine_1'</code></pre>
         </div>
       </div>
 
+      <div class="step-block" id="notifications">
+        <h2><span class="n">8</span> 通知 <span class="muted">（可选）</span></h2>
+        <p>Raemote 可以向配对的 iPhone 或 iPad 推送端到端加密的通知——构建完成、
+          SSH 会话就绪，或直接点开某个应用。</p>
+        <p>在 iOS App 里打开那台服务器，进入 <strong>Notifications（通知）</strong>，
+          打开开关即可。官方构建使用 Raemote 托管的推送中继与权益服务：App 会创建匿名
+          账户、在加密连接上安装服务器凭据，并登记这台手机。点
+          <strong>Send Test Notification（发送测试通知）</strong> 可确认链路。</p>
+        <p>在电脑上发送一条：</p>
+        <div class="copy">
+          <button class="copybtn" type="button" data-copy hidden>复制</button>
+<pre><code>raemote notify "&lt;手机节点 ID 或名字&gt;" --title "构建完成" --content "全部通过"
+raemote notify "&lt;手机节点 ID 或名字&gt;" --title "终端" --content "会话已就绪" --ssh
+raemote notify "&lt;手机节点 ID 或名字&gt;" --title "预览" --content "点开看看" --app my-app --path /dashboard</code></pre>
+        </div>
+        <p><code>--private</code> 在锁屏上隐藏内容预览；<code>--dry-run</code>
+          只在本地校验并加密；<code>raemote status</code> 会显示缓存的套餐和中继状态。
+          App 里的 <strong>Notifications（通知）</strong> 标签页保留最近 100 条通知和
+          当天额度。</p>
+        <div class="note">
+          <strong>免费档与 Pro。</strong> 免费档每天可发 50 条通知、绑定 2 台设备、
+          1 台服务器；<strong>Raemote Pro</strong> 提高到每天 5000 条、10 台设备、
+          10 台服务器。隧道、SSH 和加密始终免费。也可以自行部署
+          <a href="https://github.com/raemote/raemote_push_relay" rel="noopener">raemote_push_relay</a>，
+          并用自己中继与权益服务的地址构建 App。
+        </div>
+      </div>
+
       <div class="step-block" id="operate">
-        <h2><span class="n">8</span> 常用命令</h2>
+        <h2><span class="n">9</span> 常用命令</h2>
         <div class="table-scroll">
           <table>
             <thead><tr><th>命令</th><th>作用</th></tr></thead>
             <tbody>
               <tr><td><code>raemote status</code></td><td>服务是否在跑、发现了几个应用</td></tr>
               <tr><td><code>raemote doctor</code></td><td>体检守护进程、权限、配置、发现和中继</td></tr>
+              <tr><td><code>raemote update</code></td><td>原地安装最新版本（<code>--check</code> 只报告版本）</td></tr>
               <tr><td><code>raemote discover</code></td><td>立刻重新扫描（加 <code>--verbose</code> 看每个被跳过的端口和原因）</td></tr>
               <tr><td><code>raemote apps list</code></td><td>合并后的应用列表，含每条记录的来源</td></tr>
               <tr><td><code>raemote apps hide &lt;名字&gt;</code></td><td>隐藏误识别的应用（<code>unhide</code> 恢复）</td></tr>
@@ -298,6 +328,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
               <tr><td><code>raemote devices revoke &lt;id&gt;</code></td><td>立刻断开某台设备</td></tr>
               <tr><td><code>raemote devices access &lt;id&gt; --ports 8096</code></td><td>把该设备限制在指定端口（<code>--all</code> 恢复全部）</td></tr>
               <tr><td><code>raemote ssh &lt;id&gt;</code></td><td>通过隧道登录 SSH（用户名默认是 <code>$USER</code>；加 <code>--proxy</code> 给 scp/sftp 用）</td></tr>
+              <tr><td><code>raemote notify &lt;设备&gt; --title … --content …</code></td><td>给配对的 iPhone 或 iPad 发一条加密推送通知</td></tr>
               <tr><td><code>raemote servers list</code></td><td>查看 <code>connect</code> 和 <code>ssh</code> 记住的服务端及昵称</td></tr>
               <tr><td><code>raemote servers rename &lt;id&gt; &lt;昵称&gt;</code></td><td>给记住的服务端起个短名字，供 <code>connect</code> 和 <code>ssh</code> 使用</td></tr>
               <tr><td><code>raemote config set name "Mac mini"</code></td><td>改服务端在已配对设备上显示的名字</td></tr>
@@ -309,7 +340,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
       </div>
 
       <div class="step-block" id="trouble">
-        <h2><span class="n">9</span> 出问题了</h2>
+        <h2><span class="n">10</span> 出问题了</h2>
         <p>先从这里开始：</p>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>复制</button>
@@ -326,6 +357,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
               <tr><td>App 提示未被授权</td><td>它被撤销过，或服务端身份变了——重新运行 <code>raemote pair</code> 再扫一次</td></tr>
               <tr><td>iOS 询问「本地网络」权限</td><td>请允许：这是 Bonjour/mDNS 在同一 Wi-Fi 下直连已配对服务端的路径；拒绝不会解除配对，只会跳过这条快路</td></tr>
               <tr><td>没有 SSH Shell，或 SSH 被拒绝</td><td>先在服务端开启：<code>raemote config set sshd.enabled true</code>，确认 sshd 监听在 <code>127.0.0.1:&lt;端口&gt;</code>，再 <code>raemote reload</code></td></tr>
+              <tr><td>收不到推送通知</td><td>在 App 里确认该服务器的 Notifications 开关已打开并显示 Registered，再发一条测试通知；在服务端运行 <code>raemote status</code>，查看 push 那一行和套餐刷新错误</td></tr>
               <tr><td>doctor 说中继连不上</td><td>在服务端所在网络为「中继 / 发现」设置出站代理：<code>raemote config set network.proxy http://host:port</code>，然后 <code>raemote restart</code>。QUIC 数据通道不会走这个代理。iOS App 暂时没有代理设置</td></tr>
               <tr><td>Safari 显示「非安全」页面</td><td>这是 Safari 对应用本地 HTTP 源的提示，按上文在设置里关掉即可</td></tr>
               <tr><td>改完配置没生效</td><td>多数设置用 <code>raemote reload</code>；网络或身份相关的改动要 <code>raemote restart</code></td></tr>
@@ -337,7 +369,7 @@ raemote ssh 'alice@mymachine_1'</code></pre>
       </div>
 
       <div class="step-block" id="remove">
-        <h2><span class="n">10</span> 卸载</h2>
+        <h2><span class="n">11</span> 卸载</h2>
         <div class="copy">
           <button class="copybtn" type="button" data-copy hidden>复制</button>
 <pre><code>curl -fsSL https://github.com/raemote/raemote_cli/raw/main/install.sh | sh -s -- --uninstall</code></pre>

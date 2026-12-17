@@ -236,6 +236,15 @@
             browser tabs.</p>
         </li>
         <li class="card">
+          <span class="tag">Notifications</span>
+          <h3>Pinged when something finishes</h3>
+          <p>Opt-in push notifications to a paired iPhone or iPad, encrypted end to
+            end between your computer and your phone. Turn it on per server in the
+            app; a dedicated Notifications tab keeps recent history and today's
+            quota.</p>
+          <p class="muted">Hosted or self-hosted relay · 50/day free · Raemote Pro raises the limits</p>
+        </li>
+        <li class="card">
           <span class="tag">SSH</span>
           <h3>A real shell when you need one</h3>
           <p>Opt in to SSH forwarding and open a normal terminal over the same
@@ -484,8 +493,11 @@ raemote reload</code></pre>
         <li>The app can name itself and invite a new device, but listing, renaming
           or revoking other paired devices, and changing their access, is still
           CLI-only.</li>
-        <li>Push notifications are opt-in and still early — they need a push relay
-          and APNs setup on the server side.</li>
+        <li>Push notifications are opt-in and need a relay. The official iOS app uses
+          Raemote's hosted relay and entitlement service: a free tier of 50
+          notifications a day, 2 devices and 1 server, with an optional Pro
+          subscription (5000 a day, 10 devices, 10 servers). Self-hosters can run
+          their own relay instead.</li>
         <li>Apps need to run on the machine Raemote is installed on.</li>
       </ul>
       <p style="margin-top:20px"><strong>And never:</strong></p>

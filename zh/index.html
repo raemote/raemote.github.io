@@ -398,8 +398,10 @@ raemote reload</code></pre>
         </li>
       </ul>
       <div class="note warn">
-        <strong>SSH 是整台设备级别的开关。</strong> 一旦打开，每台已配对设备都能连
-        你的 sshd，应用端口权限限制不了 SSH。只对你信任、愿意给 shell 的设备打开。
+        <strong>SSH 是按设备单独授权的。</strong> 打开 SSH 只表示服务端愿意提供它；
+        每台已配对设备仍需单独获得 SSH 权限。受限链接和缩小范围的邀请默认不含
+        SSH。在 iOS 邀请页打开 <strong>Allow SSH terminal</strong>，或之后用
+        <code>raemote devices access &lt;id&gt; --ssh</code> 修改。
       </div>
       <p class="muted">认证始终由你自己的 <code>sshd</code> 处理，Raemote
         只负责加密地搬运字节。文件传输和 iOS 密钥的注意事项见

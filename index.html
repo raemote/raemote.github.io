@@ -439,10 +439,12 @@ raemote reload</code></pre>
         </li>
       </ul>
       <div class="note warn">
-        <strong>SSH is all-or-nothing.</strong> When it is on, every paired device
-        can reach your sshd, whatever app access you gave it — per-app port
-        allowlists do not restrict SSH. Enable it only for devices you would trust
-        with a terminal.
+        <strong>SSH is a separate per-device grant.</strong> Turning SSH on
+        makes the server offer it; each paired device still needs its own SSH
+        grant. Restricted links and narrowed invitations withhold SSH by
+        default — invite someone with the <strong>Allow SSH terminal</strong>
+        switch, or change a device later with
+        <code>raemote devices access &lt;id&gt; --ssh</code>.
       </div>
       <p class="muted">Authentication stays with your own <code>sshd</code>; Raemote
         only carries the encrypted byte stream. The

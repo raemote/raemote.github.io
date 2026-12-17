@@ -287,9 +287,11 @@ raemote ssh 'alice@mymachine_1'</code></pre>
         <p><code>sftp</code> and
           <code>rsync -e "ssh -o ProxyCommand=…"</code> work too.</p>
         <div class="note warn">
-          <strong>SSH is all-or-nothing.</strong> Every paired device can reach your
-          sshd when it is enabled, and per-app port allowlists do not restrict SSH.
-          Only enable it for devices you trust with a shell.
+          <strong>SSH is a separate per-device grant.</strong> Turning SSH on makes
+          the server offer it; each paired device still needs its own grant.
+          Restricted links and narrowed invitations withhold SSH by default. In the
+          iOS invite sheet turn on <strong>Allow SSH terminal</strong>, or run
+          <code>raemote devices access &lt;id&gt; --ssh</code> later.
         </div>
       </div>
 

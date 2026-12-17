@@ -126,6 +126,24 @@
         </details>
         <p class="muted">Prefer to read it first? Download <code>install.sh</code>, then
           run <code>sh install.sh</code>.</p>
+        <details>
+          <summary>Docker (Linux), Homebrew, .deb</summary>
+          <p><strong>Docker on Linux:</strong> the release workflow builds
+            <code>ghcr.io/raemote/raemote</code> (amd64/arm64) and the repo ships
+            a <code>docker-compose.yml</code> using <code>network_mode: host</code>
+            so discovery sees host loopback apps. State lives in the
+            <code>raemote-data</code> volume:</p>
+<pre><code>docker compose up -d
+docker compose exec raemote raemote pair</code></pre>
+          <p><strong>Homebrew:</strong> releases update the
+            <code>raemote/homebrew-tap</code> formula when the tap is configured;
+            then <code>brew install raemote/tap/raemote</code>. Prefer building
+            from source? Use the one-line installer above.</p>
+          <p><strong>Debian/Ubuntu:</strong> future tagged releases attach
+            <code>raemote_&lt;version&gt;_amd64.deb</code> and
+            <code>_arm64.deb</code> (install with <code>sudo apt install
+            ./raemote_*.deb</code>).</p>
+        </details>
       </div>
 
       <div class="step-block" id="app">

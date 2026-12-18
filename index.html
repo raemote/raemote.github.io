@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raemote — self-hosted apps and SSH from iPhone, iPad, or laptop, no VPN</title>
-<meta name="description" content="Raemote finds the web apps running on your computer and makes them reachable from your iPhone or iPad — or, with raemote connect, from a browser on any computer — over an end-to-end encrypted connection. Optional SSH forwarding puts a real terminal on the same tunnel. One install, one QR scan. No account, no VPN, no port forwarding.">
+<title>Raemote — self-hosted dashboards, admin panels, and dev servers from iPhone, iPad, or laptop, no VPN</title>
+<meta name="description" content="Raemote finds the web UIs running on your computer — dashboards, admin panels, dev servers, and the long tail of apps with no phone app of their own — and makes them reachable from your iPhone or iPad (or a browser on any computer with raemote connect) over an end-to-end encrypted connection. Apps with native clients like Jellyfin and Home Assistant work too. Optional SSH forwarding puts a real terminal on the same tunnel. One install, one QR scan. No account, no VPN, no port forwarding.">
 <link rel="canonical" href="https://raemote.github.io/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raemote">
-<meta property="og:title" content="Raemote — self-hosted apps and SSH from iPhone, iPad, or laptop, no VPN">
-<meta property="og:description" content="Install Raemote on your computer, then scan a QR code with your iPhone or iPad — or pair raemote connect and use the same apps in a browser. Optional SSH forwarding gives you a real terminal over the same encrypted tunnel. No account, no port forwarding.">
+<meta property="og:title" content="Raemote — self-hosted dashboards, admin panels, and dev servers from iPhone, iPad, or laptop, no VPN">
+<meta property="og:description" content="Install Raemote on your computer, then scan a QR code with your iPhone or iPad — or pair raemote connect and open the same dashboards, admin panels, and dev servers in a browser. Apps with native clients like Jellyfin and Home Assistant work too. Optional SSH forwarding gives you a real terminal over the same encrypted tunnel. No account, no port forwarding.">
 <meta property="og:url" content="https://raemote.github.io/">
 <meta property="og:image" content="https://raemote.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,14 +44,15 @@
   <section class="hero">
     <div class="wrap">
       <img class="mark" src="assets/logo.svg" alt="" width="84" height="84">
-      <h1>The apps you already run — from your iPhone, iPad, laptop, anywhere.</h1>
-      <p class="lede">Install Raemote on your computer. Scan a QR code with your
+      <h1>Your dashboards, admin panels, and dev servers — from your iPhone, iPad, or laptop, anywhere.</h1>
+      <p class="lede">A lot of what you run on your own computer only has a web UI —
+        Grafana, Portainer, a dev server, something you built with an AI agent this
+        afternoon. Install Raemote on that computer and scan a QR code with your
         iPhone or iPad — or pair <code>raemote connect</code> and open the same apps
-        in a browser.
-        Either way, the apps you already run — your media, your dashboards, your
-        notes, your projects — are right there, end-to-end encrypted, with nothing
-        exposed to the internet. When you need a shell, the same tunnel can carry
-        SSH too.</p>
+        in a browser. They're right there, end-to-end encrypted, with nothing exposed
+        to the internet. Apps that do have native clients, like Jellyfin or Home
+        Assistant, work too. When you need a shell, the same tunnel can carry SSH as
+        well.</p>
       <p class="muted">If you've ever set up a tunnel, a VPN or a reverse proxy just to
         reach your own stuff from outside — this is the short way to do it.</p>
       <div class="actions">
@@ -107,30 +108,24 @@
   <section id="uses">
     <div class="wrap">
       <p class="eyebrow">What people do with it</p>
-      <h2>Small things, from anywhere</h2>
-      <p class="lede">Raemote doesn't do one big thing. It puts the small, useful things
-        within reach — the checks you don't want to wait until you're home for.</p>
+      <h2>Apps with no phone app of their own</h2>
+      <p class="lede">The long tail of self-hosted software lives in a browser tab.
+        Raemote puts it on your phone, alongside the things that already have a native
+        app.</p>
       <ul class="grid">
         <li class="card">
-          <span class="tag">At home</span>
-          <h3>Check on things</h3>
-          <p>Did the backup finish. Is the NAS up. What's the temperature. The camera,
-            from the sofa.</p>
-          <p class="muted">Jellyfin · Immich · Home Assistant · Uptime Kuma</p>
+          <span class="tag">Dashboards</span>
+          <h3>Check the numbers from anywhere</h3>
+          <p>Uptime, temperature, build status, how much disk is left — the dashboard you
+            already run, without a VPN.</p>
+          <p class="muted">Grafana · Uptime Kuma · Netdata · Glance</p>
         </li>
         <li class="card">
-          <span class="tag">Work</span>
-          <h3>Get to work away from home</h3>
-          <p>Move a card on the board. Review a pull request. See if the build passed.
-            Open the admin panel.</p>
-          <p class="muted">Vikunja or Planka · Forgejo or Gitea · Woodpecker · Portainer</p>
-        </li>
-        <li class="card">
-          <span class="tag">Money</span>
-          <h3>Skip a monthly subscription</h3>
-          <p>The feed reader, the bookmarks, the document archive, the recipes, the budget —
-            yours, on your own machine.</p>
-          <p class="muted">Miniflux · Linkding · Paperless · Mealie · Actual</p>
+          <span class="tag">Admin panels</span>
+          <h3>Open the control panel</h3>
+          <p>Restart a container, check a backup, move a file, tweak a proxy host — from
+            the phone in your pocket.</p>
+          <p class="muted">Portainer · Proxmox · TrueNAS · Nginx Proxy Manager</p>
         </li>
         <li class="card">
           <span class="tag">Building</span>
@@ -138,6 +133,26 @@
           <p>A dev server, a preview, a notebook, a database admin — running on the
             machine in front of you, opened from your pocket.</p>
           <p class="muted">Dev servers · Jupyter · code-server · Adminer</p>
+        </li>
+        <li class="card">
+          <span class="tag">Work</span>
+          <h3>Get to work away from home</h3>
+          <p>Move a card on the board. Review a pull request. See if the build passed.</p>
+          <p class="muted">Vikunja or Planka · Forgejo or Gitea · Woodpecker</p>
+        </li>
+        <li class="card">
+          <span class="tag">Everyday</span>
+          <h3>Skip a monthly subscription</h3>
+          <p>The feed reader, the bookmarks, the document archive, the recipes, the budget —
+            yours, on your own machine.</p>
+          <p class="muted">Miniflux · Linkding · Paperless · Mealie · Actual</p>
+        </li>
+        <li class="card">
+          <span class="tag">Also works</span>
+          <h3>The ones that do have a phone app</h3>
+          <p>Jellyfin, Immich and Home Assistant already have native clients — but when
+            it's easier to open the web UI, it's on the same list, logged in at home.</p>
+          <p class="muted">Jellyfin · Immich · Home Assistant</p>
         </li>
         <li class="card">
           <span class="tag">Sharing</span>
@@ -493,9 +508,10 @@ raemote reload</code></pre>
       <h2>Where Raemote stands today</h2>
       <p><strong>Not there yet:</strong></p>
       <ul class="notlist notlist-todo">
-        <li>Apps that only speak HTTPS (anything you've put behind a certificate) aren't
-          reachable yet. Plenty of self-hosted software serves plain HTTP out of the
-          box, and that works today.</li>
+        <li>Reverse-proxy vhosts aren't enumerated automatically. Plain web apps and
+          HTTPS listeners are found by probing; add a vhost by name with
+          <code>raemote expose https://&lt;host&gt; --name &lt;name&gt;</code> (add
+          <code>--insecure</code> for a local certificate).</li>
         <li>The iOS app has no outbound proxy setting yet. The CLI option covers
           iroh's relay/discovery HTTP(S) traffic, not the QUIC data path.</li>
         <li>The app can name itself and invite a new device, but listing, renaming

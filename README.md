@@ -3,10 +3,12 @@
 The website for [Raemote](https://github.com/raemote/raemote_cli) — served at
 **<https://raemote.github.io>**.
 
-- What it is: your self-hosted apps (Jellyfin, Home Assistant, dashboards, dev
-  servers) on your iPhone or iPad — or in any browser, with `raemote connect` —
-  over an end-to-end encrypted connection, with optional SSH over the same
-  tunnel. One install, one QR scan, no account, no VPN, no port forwarding.
+- What it is: your self-hosted dashboards, admin panels, and dev servers —
+  the apps with no native client of their own — on your iPhone or iPad, or in
+  any browser with `raemote connect`, over an end-to-end encrypted connection.
+  Apps that already have native clients (Jellyfin, Home Assistant, Immich) work
+  too. Optional SSH runs over the same tunnel. One install, one QR scan, no
+  account, no VPN, no port forwarding.
 - A guide in English and Chinese: [`get-started.html`](get-started.html),
   [`zh/`](zh/).
 

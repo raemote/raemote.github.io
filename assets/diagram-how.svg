@@ -68,12 +68,12 @@
 
   <!-- apps -->
   <rect class="box" x="726" y="72" width="212" height="72" rx="14"/>
-  <text class="t" x="748" y="104">Jellyfin</text>
-  <text class="tiny" x="748" y="124">http://localhost:8096</text>
+  <text class="t" x="748" y="104">your dashboard</text>
+  <text class="tiny" x="748" y="124">http://localhost:3000</text>
 
   <rect class="box" x="726" y="172" width="212" height="72" rx="14"/>
-  <text class="t" x="748" y="204">Home Assistant</text>
-  <text class="tiny" x="748" y="224">http://localhost:8123</text>
+  <text class="t" x="748" y="204">your admin panel</text>
+  <text class="tiny" x="748" y="224">http://localhost:9000</text>
 
   <rect class="box" x="726" y="272" width="212" height="72" rx="14"/>
   <text class="t" x="748" y="304">your dev server</text>

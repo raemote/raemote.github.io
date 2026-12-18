@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raemote — 自托管应用与 SSH，iPhone、iPad、电脑随处可用</title>
-<meta name="description" content="Raemote 自动发现你电脑上正在运行的自托管应用，并通过端到端加密的连接把它们带到 iPhone 或 iPad 上——或者用 raemote connect，在任何电脑的浏览器里直接打开。还可以按需开启 SSH 转发，在同一条隧道上打开真正的终端。装一次、扫一次码，无需账号、无需 VPN、无需端口转发。">
+<title>Raemote — 仪表盘、管理面板、开发服务器，iPhone、iPad、电脑随处可用</title>
+<meta name="description" content="Raemote 自动发现你电脑上正在运行的网页应用——仪表盘、管理面板、开发服务器，以及一大堆没有自己手机 App 的长尾工具——并通过端到端加密的连接把它们带到 iPhone 或 iPad 上，或者用 raemote connect 在任何电脑的浏览器里直接打开。已经有原生 App 的 Jellyfin、Home Assistant 也能用。还可以按需开启 SSH 转发，在同一条隧道上打开真正的终端。装一次、扫一次码，无需账号、无需 VPN、无需端口转发。">
 <link rel="canonical" href="https://raemote.github.io/zh/">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raemote">
-<meta property="og:title" content="Raemote — 自托管应用与 SSH，iPhone、iPad、电脑随处可用">
-<meta property="og:description" content="装一次、扫一次码，你私有的应用就出现在 iPhone 或 iPad 上——或者用 raemote connect，在浏览器里打开同样的应用。还可以按需开启 SSH 转发，在同一条加密隧道上打开终端。无需账号，无需端口转发。">
+<meta property="og:title" content="Raemote — 仪表盘、管理面板、开发服务器，iPhone、iPad、电脑随处可用">
+<meta property="og:description" content="在电脑上装好 Raemote，用 iPhone 或 iPad 扫一次二维码——或者把链接贴给 raemote connect，在浏览器里打开同样的仪表盘、管理面板和开发服务器。已有原生 App 的 Jellyfin、Home Assistant 也能用。还可以按需开启 SSH 转发，在同一条加密隧道上打开终端。无需账号，无需端口转发。">
 <meta property="og:url" content="https://raemote.github.io/zh/">
 <meta property="og:image" content="https://raemote.github.io/assets/og.png">
 <meta name="theme-color" content="#197295" media="(prefers-color-scheme: light)">
@@ -43,12 +43,13 @@
   <section class="hero">
     <div class="wrap">
       <img class="mark" src="../assets/logo.svg" alt="" width="84" height="84">
-      <h1>你本来就在跑的应用，现在 iPhone、iPad、电脑随处可用。</h1>
-      <p class="lede">在电脑上装好 Raemote，用 iPhone 或 iPad 扫一次二维码——
-        或者把链接贴给 <code>raemote connect</code>，直接在浏览器里打开同样的应用。无论哪种方式，
-        你本来就在跑的那些东西——影音、控制台、笔记、项目——都在眼前：
-        端到端加密，而且不会把任何东西暴露到公网上。需要命令行的时候，
-        同一条隧道也能跑 SSH。</p>
+      <h1>你的仪表盘、管理面板、开发服务器——iPhone、iPad、电脑随处可用。</h1>
+      <p class="lede">你自己电脑上跑的东西，有相当一部分只有网页界面——
+        Grafana、Portainer、一个开发服务器，或者你今天下午刚用 AI 搭出来的小工具。
+        在电脑上装好 Raemote，用 iPhone 或 iPad 扫一次二维码——或者把链接贴给
+        <code>raemote connect</code>，直接在浏览器里打开同样的应用。它们就在眼前：
+        端到端加密，而且不会把任何东西暴露到公网。已经有原生 App 的，比如 Jellyfin
+        或 Home Assistant，也能用。需要命令行的时候，同一条隧道同样能跑 SSH。</p>
       <p class="muted">如果你以前为了在外面访问自己的东西，专门搭过隧道、VPN 或者反向代理——
         这条路可以短很多。</p>
       <div class="actions">
@@ -101,27 +102,21 @@
   <section id="uses">
     <div class="wrap">
       <p class="eyebrow">大家都用它做什么</p>
-      <h2>都是些小事，随时随地</h2>
-      <p class="lede">Raemote 不做一件大事，它只是把那些零碎又常用的事挪到你手边——
-        那些你不想等到回家才能做的事。</p>
+      <h2>没有自己手机 App 的那些应用</h2>
+      <p class="lede">自托管世界里，大量软件只有一个网页界面。Raemote 把它们放到你手机上，
+        顺便也接上那些已经有原生 App 的。</p>
       <ul class="grid">
         <li class="card">
-          <span class="tag">在家里</span>
-          <h3>看一眼家里的情况</h3>
-          <p>备份跑完了吗。NAS 还在线吗。家里多少度。坐在沙发上就能看摄像头。</p>
-          <p class="muted">Jellyfin · Immich · Home Assistant · Uptime Kuma</p>
+          <span class="tag">仪表盘</span>
+          <h3>随时看一眼数字</h3>
+          <p>在线率、温度、构建状态、还剩多少磁盘——你已经搭好的那个面板，不用先连 VPN。</p>
+          <p class="muted">Grafana · Uptime Kuma · Netdata · Glance</p>
         </li>
         <li class="card">
-          <span class="tag">工作</span>
-          <h3>出门在外也能干活</h3>
-          <p>在看板上挪一张卡。看一眼合并请求。看看这次构建过没过。打开管理后台。</p>
-          <p class="muted">Vikunja 或 Planka · Forgejo 或 Gitea · Woodpecker · Portainer</p>
-        </li>
-        <li class="card">
-          <span class="tag">省钱</span>
-          <h3>省掉一份月订阅</h3>
-          <p>RSS 订阅、书签、文档归档、菜谱、账本——都是你自己的，住在自己的机器上。</p>
-          <p class="muted">Miniflux · Linkding · Paperless · Mealie · Actual</p>
+          <span class="tag">管理面板</span>
+          <h3>打开控制面板</h3>
+          <p>重启容器、检查备份、挪个文件、改条反代规则——在口袋里的手机上就能做。</p>
+          <p class="muted">Portainer · Proxmox · TrueNAS · Nginx Proxy Manager</p>
         </li>
         <li class="card">
           <span class="tag">做东西</span>
@@ -129,6 +124,25 @@
           <p>开发服务器、预览环境、Notebook、数据库后台——就在你眼前这台机器上，
             从口袋里点开就能用。</p>
           <p class="muted">开发服务器 · Jupyter · code-server · Adminer</p>
+        </li>
+        <li class="card">
+          <span class="tag">工作</span>
+          <h3>出门在外也能干活</h3>
+          <p>在看板上挪一张卡。看一眼合并请求。看看这次构建过没过。</p>
+          <p class="muted">Vikunja 或 Planka · Forgejo 或 Gitea · Woodpecker</p>
+        </li>
+        <li class="card">
+          <span class="tag">日常</span>
+          <h3>省掉一份月订阅</h3>
+          <p>RSS 订阅、书签、文档归档、菜谱、账本——都是你自己的，住在自己的机器上。</p>
+          <p class="muted">Miniflux · Linkding · Paperless · Mealie · Actual</p>
+        </li>
+        <li class="card">
+          <span class="tag">也能用</span>
+          <h3>已经有手机 App 的那些</h3>
+          <p>Jellyfin、Immich、Home Assistant 本来就有原生客户端——不过想直接开网页版的时候，
+            它们也在同一个列表里，登录状态和家里一样。</p>
+          <p class="muted">Jellyfin · Immich · Home Assistant</p>
         </li>
         <li class="card">
           <span class="tag">分享</span>
@@ -446,8 +460,9 @@ raemote reload</code></pre>
       <h2>Raemote 今天到哪一步了</h2>
       <p><strong>目前还没有的：</strong></p>
       <ul class="notlist notlist-todo">
-        <li>只提供 HTTPS 的应用（比如你已经配好证书的那些）暂时还连不上。
-          不少自托管软件默认就是普通 HTTP，这类现在就能用。</li>
+        <li>反向代理的虚拟主机不会自动枚举：普通网页应用和 HTTPS 监听会通过探测发现；
+          藏在 vhost 后面的应用用 <code>raemote expose https://&lt;主机名&gt; --name &lt;名字&gt;</code>
+          按主机名添加（本地证书加 <code>--insecure</code>）。</li>
         <li>iOS App 暂时还没有出站代理设置。CLI 里的代理选项只覆盖 iroh 的
           中继/发现 HTTP(S) 流量，不覆盖 QUIC 数据通道。</li>
         <li>App 可以给自己起名和邀请新设备，但查看、重命名、撤销其它已配对设备，

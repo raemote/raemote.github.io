@@ -128,14 +128,7 @@
         <p class="muted">想先读一遍？把 <code>install.sh</code> 下载下来再
           <code>sh install.sh</code> 即可。</p>
         <details>
-          <summary>Docker（Linux）、Homebrew、.deb</summary>
-          <p><strong>Docker（仅 Linux）：</strong>发布工作流会构建
-            <code>ghcr.io/raemote/raemote</code>（amd64/arm64），仓库自带
-            <code>docker-compose.yml</code>，使用 <code>network_mode: host</code>
-            让自动发现能看到宿主回环上的应用；状态保存在
-            <code>raemote-data</code> 卷里：</p>
-<pre><code>docker compose up -d
-docker compose exec raemote raemote pair</code></pre>
+          <summary>Homebrew、.deb</summary>
           <p><strong>Homebrew：</strong>发布时若配置了 tap，会更新
             <code>raemote/homebrew-tap</code> 里的 formula，之后可以
             <code>brew install raemote/tap/raemote</code>。没配好之前请用上面的一行安装脚本。</p>

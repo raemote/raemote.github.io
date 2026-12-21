@@ -308,9 +308,11 @@
         <code>sshd</code>。</p>
         <p>在客户端这一侧，每个应用有自己的稳定、受公开信任的 HTTPS 源
           （<code>https://&lt;app&gt;-&lt;node8&gt;.r.pulsealkaid.com</code>），
-          设备上的其它程序碰不到它——
-        iOS 上由每次启动都会变的密钥守护，浏览器客户端则校验请求的 Host。请求全程
-        流式转发——请求体、上传、服务端推送和 WebSocket 都原样通过。</p>
+          在 Raemote 隧道打开期间获得独立的 Cookie、Passkey 与 Service Worker
+          支持；设备上的其它程序碰不到它——iOS 上由每次启动都会变的密钥守护，
+        浏览器客户端则校验请求的 Host。该源只在 Raemote 内部有效，把应用添加到
+        主屏幕的快捷方式无法独立打开。请求全程流式转发——请求体、上传、服务端推送
+        和 WebSocket 都原样通过。</p>
       </details>
     </div>
   </section>

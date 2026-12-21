@@ -340,11 +340,13 @@
           own <code>sshd</code> when you enable it.</p>
         <p>On the client's side, a loopback proxy gives each app its own stable,
           publicly trusted HTTPS origin (`https://<app>-<node8>.r.pulsealkaid.com`),
-          so every app gets its own secure cookie jar, Passkeys and PWA support —
-          and nothing else on the device can reach it: on iOS the proxy is gated
-          by a per-launch secret, in the browser client by a host check. Requests
-          are streamed — bodies, uploads, server-sent events and WebSockets all
-          pass through untouched.</p>
+          so every app gets its own secure cookie jar, Passkeys and service worker
+          support while the Raemote tunnel is open — and nothing else on the device
+          can reach it: on iOS the proxy is gated by a per-launch secret, in the
+          browser client by a host check. The origin is internal to Raemote, so a
+          Home Screen shortcut cannot open independently. Requests are streamed —
+          bodies, uploads, server-sent events and WebSockets all pass through
+          untouched.</p>
       </details>
     </div>
   </section>
